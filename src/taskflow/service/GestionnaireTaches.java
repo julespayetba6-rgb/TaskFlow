@@ -1,0 +1,84 @@
+package taskflow.service;
+
+import taskflow.modele.Priorite;
+import taskflow.modele.Tache;
+import taskflow.persistance.DepotTaches;
+import taskflow.persistance.FichierCorrompuException;
+
+import java.io.IOException;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * La « cuisine » de TaskFlow : applique les règles sur les tâches.
+ *
+ * Règle d'équipe pour les erreurs :
+ * - donnée invalide ou identifiant inconnu : IllegalArgumentException("message clair")
+ * - fonctionnalité pas encore codée : UnsupportedOperationException("... (US-xx)")
+ * Le message est affiché tel quel à l'utilisateur par la console.
+ */
+public class GestionnaireTaches {
+
+    private final DepotTaches depot;
+    private final List<Tache> taches = new ArrayList<>();
+    private int prochainId = 1;
+
+    public GestionnaireTaches(DepotTaches depot) {
+        this.depot = depot;
+    }
+
+    // ----- Chargement et sauvegarde -----
+
+    /** Charge les tâches au démarrage (US-13, US-14, US-15). */
+    public void charger() throws FichierCorrompuException {
+        taches.clear();
+        taches.addAll(depot.charger());
+        // TODO US-12 : prochainId = (plus grand identifiant chargé) + 1
+    }
+
+    /** Sauvegarde toutes les tâches (US-10, US-11). */
+    public void sauvegarder() throws IOException {
+        depot.sauvegarder(taches);
+    }
+
+    // ----- Consultation -----
+
+    /** Toutes les tâches, en lecture seule (US-04). */
+    public List<Tache> getTaches() {
+        return Collections.unmodifiableList(taches);
+    }
+
+    // ----- Actions sur les tâches -----
+
+    /** Ajoute une tâche et la retourne (US-01, US-02). */
+    public Tache ajouterTache(String titre, Priorite priorite, LocalDate echeance) {
+        // TODO US-01, US-02
+        throw new UnsupportedOperationException("L'ajout n'est pas encore disponible (US-01).");
+    }
+
+    /** Marque une tâche comme terminée (US-05). */
+    public void marquerTerminee(int id) {
+        // TODO US-05
+        throw new UnsupportedOperationException("Pas encore disponible (US-05).");
+    }
+
+    /** Change la priorité d'une tâche (US-06). */
+    public void changerPriorite(int id, Priorite nouvellePriorite) {
+        // TODO US-06
+        throw new UnsupportedOperationException("Pas encore disponible (US-06).");
+    }
+
+    /** Attribue ou modifie l'échéance d'une tâche (US-07, US-08). */
+    public void definirEcheance(int id, LocalDate echeance) {
+        // TODO US-07, US-08
+        throw new UnsupportedOperationException("Pas encore disponible (US-07).");
+    }
+
+    /** Retire l'échéance d'une tâche (US-09). */
+    public void retirerEcheance(int id) {
+        // TODO US-09
+        throw new UnsupportedOperationException("Pas encore disponible (US-09).");
+    }
+}
