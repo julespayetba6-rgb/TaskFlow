@@ -68,6 +68,21 @@ public class InterfaceConsole {
 
     private void afficherTaches() {
         // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible
+        var taches = gestionnaire.getTaches();
+
+    if (taches.isEmpty()) {
+        System.out.println("Aucune tâche pour le moment.");
+        return;
+    }
+
+    System.out.println();
+    System.out.println("----- Vos tâches -----");
+    for (var t : taches) {
+        String statut = t.estTerminee() ? "[x]" : "[ ]";
+        String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
+        System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
+                statut, t.getId(), t.getTitre(), t.getPriorite(), echeance);
+    }
         pasEncoreDisponible("US-04");
     }
 
