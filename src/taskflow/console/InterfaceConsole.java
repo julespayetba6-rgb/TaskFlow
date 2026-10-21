@@ -89,6 +89,20 @@ public class InterfaceConsole {
     private void marquerTerminee() {
         // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
         pasEncoreDisponible("US-05");
+        System.out.print("Identifiant de la tâche à terminer : ");
+    String saisie = scanner.nextLine().trim();
+
+    int id;
+    try {
+        id = Integer.parseInt(saisie);
+    } catch (NumberFormatException e) {
+        System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+        return;
+    }
+
+    gestionnaire.marquerTerminee(id);
+    System.out.println("Tâche #" + id + " marquée comme terminée.");
+}
     }
 
     private void modifierPriorite() {
