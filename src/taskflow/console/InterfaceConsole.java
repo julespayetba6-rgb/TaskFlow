@@ -78,7 +78,7 @@ public class InterfaceConsole {
     System.out.println();
     System.out.println("----- Vos tâches -----");
     for (var t : taches) {
-        String statut = t.estTerminee() ? "[x]" : "[ ]";
+        String statut = t.marquerTerminee() ? "[x]" : "[ ]";
         String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
         System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
                 statut, t.getId(), t.getTitre(), t.getPriorite(), echeance);
