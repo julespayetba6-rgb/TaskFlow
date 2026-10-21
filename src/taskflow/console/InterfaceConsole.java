@@ -65,10 +65,9 @@ public class InterfaceConsole {
         // puis appeler gestionnaire.ajouterTache(...)
         pasEncoreDisponible("US-01");
     }
-
+   // TUDO US04
     private void afficherTaches() {
-        // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible
-        var taches = gestionnaire.getTaches();
+    var taches = gestionnaire.getTaches();
 
     if (taches.isEmpty()) {
         System.out.println("Aucune tâche pour le moment.");
@@ -78,13 +77,12 @@ public class InterfaceConsole {
     System.out.println();
     System.out.println("----- Vos tâches -----");
     for (var t : taches) {
-        String statut = t.marquerTerminee() ? "[x]" : "[ ]";
+        String statut = (t.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
         String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
         System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
                 statut, t.getId(), t.getTitre(), t.getPriorite(), echeance);
     }
-        pasEncoreDisponible("US-04");
-    }
+}
 
     private void marquerTerminee() {
         // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
