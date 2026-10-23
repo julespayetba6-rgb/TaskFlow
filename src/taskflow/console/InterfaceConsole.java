@@ -1,5 +1,6 @@
 package taskflow.console;
 
+import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
 
 import taskflow.modele.Statut;
@@ -63,9 +64,13 @@ public class InterfaceConsole {
     // ----- Une méthode par option du menu -----
 
     private void ajouterTache() {
-        // TODO US-01, US-02 : lire le titre, la priorité et l'échéance,
-        // puis appeler gestionnaire.ajouterTache(...)
-        pasEncoreDisponible("US-01");
+        System.out.print("Titre de la tâche : ");
+        String titre = scanner.nextLine();
+
+        // TODO US-02 : demander aussi la priorité et l'échéance (facultatives)
+        Tache tache = gestionnaire.ajouterTache(titre, null, null);
+
+        System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");
     }
 
     private void afficherTaches() {
