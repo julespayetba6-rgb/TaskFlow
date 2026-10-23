@@ -2,6 +2,8 @@ package taskflow.console;
 
 import taskflow.service.GestionnaireTaches;
 
+import taskflow.modele.Statut;
+
 import java.util.Scanner;
 
 /**
@@ -65,7 +67,7 @@ public class InterfaceConsole {
         // puis appeler gestionnaire.ajouterTache(...)
         pasEncoreDisponible("US-01");
     }
-   // TUDO US04
+
     private void afficherTaches() {
     var taches = gestionnaire.getTaches();
 
@@ -80,7 +82,7 @@ public class InterfaceConsole {
         String statut = (t.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
         String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
         System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
-                statut, t.getId(), t.getTitre(), t.getPriorite(), echeance);
+                statut, t.getId(), t.getTitre(), t.getPriorite().getLibelle(), echeance);
     }
 }
 
