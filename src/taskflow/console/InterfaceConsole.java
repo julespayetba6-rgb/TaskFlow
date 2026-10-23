@@ -103,7 +103,7 @@ public class InterfaceConsole {
     gestionnaire.marquerTerminee(id);
     System.out.println("Tâche #" + id + " marquée comme terminée.");
 }
-    }
+    
 
     private void modifierPriorite() {
         // TODO US-06 : lire l'identifiant et la priorité, puis appeler gestionnaire.changerPriorite(...)
