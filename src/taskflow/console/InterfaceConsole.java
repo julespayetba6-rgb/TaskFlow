@@ -1,5 +1,6 @@
 package taskflow.console;
 
+import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
 import java.time.LocalDate;
 import java.time.LocalDate;
