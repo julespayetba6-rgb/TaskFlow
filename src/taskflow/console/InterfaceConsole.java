@@ -2,6 +2,7 @@ package taskflow.console;
 
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
+import java.io.IOException;
 
 import java.util.Scanner;
 
@@ -92,9 +93,18 @@ public class InterfaceConsole {
     }
 
     private void sauvegarder() {
-        // TODO US-10, US-11 : appeler gestionnaire.sauvegarder() et gérer l'échec
-        pasEncoreDisponible("US-10");
+        try {
+            gestionnaire.sauvegarder();
+            // Affiché seulement si la sauvegarde n'a pas échoué.
+            int nombre = gestionnaire.getTaches().size();
+            System.out.println("Sauvegarde réussie : " + nombre
+                    + (nombre > 1 ? " tâches enregistrées." : " tâche enregistrée."));
+        } catch (IOException e) {
+            System.out.println("Erreur : impossible d'écrire dans le fichier de données.");
+            System.out.println("Les modifications n'ont pas été sauvegardées.");
+        }
     }
+
 
     private void pasEncoreDisponible(String recit) {
         System.out.println("Cette fonctionnalité n'est pas encore disponible (" + recit + ").");
