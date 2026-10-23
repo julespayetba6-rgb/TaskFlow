@@ -1,7 +1,8 @@
 package taskflow.console;
 
 import taskflow.service.GestionnaireTaches;
-import java.time.LocalDate;
+import taskflow.modele.Tache;
+import taskflow.modele.Priorite;
 import java.time.LocalDate;
 import java.util.Scanner;
 import java.time.format.DateTimeParseException;
@@ -36,7 +37,8 @@ public class InterfaceConsole {
                     case "6" -> sauvegarder();
                     case "0" -> continuer = false;
                     default -> {
-                        // TODO US-03 : afficher un message clair pour un choix invalide
+                        // US-03 : afficher un message clair pour un choix invalide
+                        System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
                     }
                 }
             } catch (IllegalArgumentException | UnsupportedOperationException e) {
@@ -44,7 +46,8 @@ public class InterfaceConsole {
                 System.out.println("Erreur : " + e.getMessage());
             }
         }
-        // TODO US-03 : afficher un message d'au revoir
+        // US-03 : afficher un message d'au revoir
+        System.out.println("Au revoir ! Fermeture de TaskFlow.");
     }
 
     private void afficherMenu() {
@@ -62,33 +65,60 @@ public class InterfaceConsole {
 
     // ----- Une méthode par option du menu -----
 
+    /**
+     * US-02 : ajouter une tâche avec titre, priorité et échéance (facultatives).
+     */
     private void ajouterTache() {
-        // TODO US-01, US-02 : lire le titre, la priorité et l'échéance,
+        try {
+            System.out.print("Titre de la tâche : ");
+            String titre = scanner.nextLine().trim();
+
+            Priorite priorite = lirePriorite();
+            LocalDate echeance = lireEcheance();
+
+            Tache tache = gestionnaire.ajouterTache(titre, priorite, echeance);
+            System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");
+        } catch (AnnulationSaisie e) {
+            System.out.println("Ajout annulé : aucune tâche n'a été créée.");
+        }
     }
 
+    /**
+     * US-04 : afficher la liste des tâches de façon lisible.
+     */
     private void afficherTaches() {
         // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible
-
         pasEncoreDisponible("US-04");
     }
 
+    /**
+     * US-05 : marquer une tâche comme terminée.
+     */
     private void marquerTerminee() {
         // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
         pasEncoreDisponible("US-05");
     }
 
+    /**
+     * US-06 : modifier la priorité d'une tâche existante.
+     */
     private void modifierPriorite() {
         // TODO US-06 : lire l'identifiant et la priorité, puis appeler gestionnaire.changerPriorite(...)
         pasEncoreDisponible("US-06");
     }
 
+    /**
+     * US-07 : attribuer une échéance à une tâche existante.
+     */
     private void gererEcheance() {
-        // US-07 : attribuer une échéance à une tâche existante
         try {
             System.out.print("Identifiant de la tâche : ");
             int id = Integer.parseInt(scanner.nextLine().trim());
+
             System.out.print("Échéance (AAAA-MM-JJ) : ");
-            LocalDate echeance = LocalDate.parse(scanner.nextLine().trim());
+            String echeanceStr = scanner.nextLine().trim();
+            LocalDate echeance = LocalDate.parse(echeanceStr);
+
             gestionnaire.definirEcheance(id, echeance);
             System.out.println("Échéance enregistrée.");
         } catch (NumberFormatException e) {
@@ -97,9 +127,11 @@ public class InterfaceConsole {
             System.out.println("Erreur : la date doit être au format AAAA-MM-JJ.");
         }
         // TODO US-07, US-08, US-09 : attribuer, modifier ou retirer l'échéance
-        // Attribuer une échéance à une tâche existante
     }
 
+    /**
+     * US-10 : sauvegarder les données.
+     */
     private void sauvegarder() {
         // TODO US-10, US-11 : appeler gestionnaire.sauvegarder() et gérer l'échec
         pasEncoreDisponible("US-10");
@@ -107,5 +139,59 @@ public class InterfaceConsole {
 
     private void pasEncoreDisponible(String recit) {
         System.out.println("Cette fonctionnalité n'est pas encore disponible (" + recit + ").");
+    }
+
+    // ----- Outils de saisie (US-02) -----
+
+    /**
+     * Signal interne : l'utilisateur a choisi d'annuler la saisie.
+     */
+    private static class AnnulationSaisie extends RuntimeException {
+    }
+
+    /**
+     * Demande la priorité jusqu'à obtenir une réponse valide (Entrée = Normale).
+     */
+    private Priorite lirePriorite() {
+        while (true) {
+            System.out.print("Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : ");
+            String saisie = scanner.nextLine().trim().toUpperCase();
+
+            switch (saisie) {
+                case "", "N" -> {
+                    return Priorite.NORMALE;
+                }
+                case "B" -> {
+                    return Priorite.BASSE;
+                }
+                case "E" -> {
+                    return Priorite.ELEVEE;
+                }
+                case "A" -> throw new AnnulationSaisie();
+                default -> System.out.println("Priorité inconnue : tapez B, N, E ou A.");
+            }
+        }
+    }
+
+    /**
+     * Demande l'échéance jusqu'à obtenir une date valide (Entrée = aucune échéance).
+     */
+    private LocalDate lireEcheance() {
+        while (true) {
+            System.out.print("Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : ");
+            String saisie = scanner.nextLine().trim();
+
+            if (saisie.isEmpty()) {
+                return null;
+            }
+            if (saisie.equalsIgnoreCase("A")) {
+                throw new AnnulationSaisie();
+            }
+            try {
+                return LocalDate.parse(saisie);
+            } catch (DateTimeParseException e) {
+                System.out.println("Date invalide : utilisez le format AAAA-MM-JJ avec une date qui existe (ex. 2026-11-30).");
+            }
+        }
     }
 }
