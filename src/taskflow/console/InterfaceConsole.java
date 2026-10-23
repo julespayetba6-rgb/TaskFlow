@@ -40,7 +40,7 @@ public class InterfaceConsole {
                     case "6" -> sauvegarder();
                     case "0" -> continuer = false;
                     default -> {
-                        // TODO US-03 : afficher un message clair pour un choix invalide
+                        System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
                     }
                 }
             } catch (IllegalArgumentException | UnsupportedOperationException e) {
@@ -48,7 +48,7 @@ public class InterfaceConsole {
                 System.out.println("Erreur : " + e.getMessage());
             }
         }
-        // TODO US-03 : afficher un message d'au revoir
+        System.out.println("Au revoir ! Fermeture de TaskFlow.");
     }
 
     private void afficherMenu() {
