@@ -10,16 +10,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+public class GestionnaireTaches {
 
 /**
  * La « cuisine » de TaskFlow : applique les règles sur les tâches.
- *
  * Règle d'équipe pour les erreurs :
  * - donnée invalide ou identifiant inconnu : IllegalArgumentException("message clair")
  * - fonctionnalité pas encore codée : UnsupportedOperationException("... (US-xx)")
  * Le message est affiché tel quel à l'utilisateur par la console.
  */
-public class GestionnaireTaches {
 
     private final DepotTaches depot;
     private final List<Tache> taches = new ArrayList<>();
@@ -72,13 +71,32 @@ public class GestionnaireTaches {
 
     /** Attribue ou modifie l'échéance d'une tâche (US-07, US-08). */
     public void definirEcheance(int id, LocalDate echeance) {
-        // TODO US-07, US-08
-        throw new UnsupportedOperationException("Pas encore disponible (US-07).");
+
+        if (echeance == null) {
+            throw new IllegalArgumentException("L'échéance ne peut pas être vide.");
+        }
+        Tache tache = trouverTache(id);
+        tache.setEcheance(echeance);
     }
+
+    /** Recherche une tâche par son identifiant ; lève une exception si elle n'existe pas. */
+    private Tache trouverTache(int id) {
+        for (Tache t : taches) {
+            if (t.getId() == id) {
+                return t;
+            }
+        }
+        throw new IllegalArgumentException("Aucune tâche ne porte l'identifiant " + id + ".");
+    }
+
+
+    // TODO US-07, US-08
 
     /** Retire l'échéance d'une tâche (US-09). */
     public void retirerEcheance(int id) {
         // TODO US-09
         throw new UnsupportedOperationException("Pas encore disponible (US-09).");
     }
+
 }
+

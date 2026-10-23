@@ -1,10 +1,8 @@
 package taskflow;
-
 import taskflow.console.InterfaceConsole;
 import taskflow.persistance.FichierCorrompuException;
 import taskflow.persistance.FichierTaches;
 import taskflow.service.GestionnaireTaches;
-
 import java.nio.file.Path;
 
 /**
