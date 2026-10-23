@@ -1,5 +1,7 @@
 package taskflow.console;
 
+import taskflow.modele.Priorite;
+import taskflow.modele.Statut;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
 
@@ -71,48 +73,60 @@ public class InterfaceConsole {
         System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");
     }
 
+       /** US-04 : affiche toutes les tâches, une par ligne. */
     private void afficherTaches() {
-        // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible
         var taches = gestionnaire.getTaches();
 
-    if (taches.isEmpty()) {
-        System.out.println("Aucune tâche pour le moment.");
-        return;
+        if (taches.isEmpty()) {
+            System.out.println("Aucune tâche pour le moment.");
+            return;
+        }
+
+        System.out.println();
+        System.out.println("----- Vos tâches -----");
+        for (var t : taches) {
+            String statut = (t.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
+            String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
+            System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
+                    statut, t.getId(), t.getTitre(), t.getPriorite().getLibelle(), echeance);
+        }
     }
 
-    System.out.println();
-    System.out.println("----- Vos tâches -----");
-    for (var t : taches) {
-        String statut = t.marquerTerminee() ? "[x]" : "[ ]";
-        String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
-        System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
-                statut, t.getId(), t.getTitre(), t.getPriorite(), echeance);
-    }
-        pasEncoreDisponible("US-04");
-    }
-
+    /** US-05 : marque une tâche comme terminée. */
     private void marquerTerminee() {
-        // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
-        pasEncoreDisponible("US-05");
-        System.out.print("Identifiant de la tâche à terminer : ");
-    String saisie = scanner.nextLine().trim();
+        int id = lireEntier("Identifiant de la tâche à terminer : ", "l'identifiant doit être un nombre entier.");
+        if (id == -1) {
+            return;
+        }
 
-    int id;
-    try {
-        id = Integer.parseInt(saisie);
-    } catch (NumberFormatException e) {
-        System.out.println("Erreur : l'identifiant doit être un nombre entier.");
-        return;
+        gestionnaire.marquerTerminee(id);
+        System.out.println("Tâche #" + id + " marquée comme terminée.");
     }
 
-    gestionnaire.marquerTerminee(id);
-    System.out.println("Tâche #" + id + " marquée comme terminée.");
-}
-    
-
+    /** US-06 : modifie la priorité d'une tâche. */
     private void modifierPriorite() {
-        // TODO US-06 : lire l'identifiant et la priorité, puis appeler gestionnaire.changerPriorite(...)
-        pasEncoreDisponible("US-06");
+        int id = lireEntier("Identifiant de la tâche : ", "l'identifiant doit être un nombre entier.");
+        if (id == -1) {
+            return;
+        }
+
+        Priorite[] priorites = Priorite.values();
+        System.out.println("Priorités disponibles :");
+        for (int i = 0; i < priorites.length; i++) {
+            System.out.println((i + 1) + ". " + priorites[i].getLibelle());
+        }
+
+        int choix = lireEntier("Votre choix : ", "la priorité doit être un numéro de la liste.");
+        if (choix == -1) {
+            return;
+        }
+        if (choix < 1 || choix > priorites.length) {
+            System.out.println("Erreur : choisissez un numéro entre 1 et " + priorites.length + ".");
+            return;
+        }
+
+        gestionnaire.changerPriorite(id, priorites[choix - 1]);
+        System.out.println("Priorité de la tâche #" + id + " modifiée.");
     }
 
     private void gererEcheance() {
@@ -123,6 +137,19 @@ public class InterfaceConsole {
     private void sauvegarder() {
         // TODO US-10, US-11 : appeler gestionnaire.sauvegarder() et gérer l'échec
         pasEncoreDisponible("US-10");
+    }
+
+    // ----- Méthodes utilitaires -----
+
+    private int lireEntier(String question, String messageErreur) {
+        System.out.print(question);
+        String saisie = scanner.nextLine().trim();
+        try {
+            return Integer.parseInt(saisie);
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : " + messageErreur);
+            return -1;
+        }
     }
 
     private void pasEncoreDisponible(String recit) {
