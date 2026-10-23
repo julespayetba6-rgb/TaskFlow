@@ -1,8 +1,11 @@
 package taskflow.console;
 
+import taskflow.modele.Priorite;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 /**
@@ -19,7 +22,9 @@ public class InterfaceConsole {
         this.gestionnaire = gestionnaire;
     }
 
-    /** Boucle principale : affiche le menu jusqu'à ce que l'utilisateur quitte. */
+    /**
+     * Boucle principale : affiche le menu jusqu'à ce que l'utilisateur quitte.
+     */
     public void demarrer() {
         boolean continuer = true;
         while (continuer) {
@@ -65,10 +70,15 @@ public class InterfaceConsole {
         System.out.print("Titre de la tâche : ");
         String titre = scanner.nextLine();
 
-        // TODO US-02 : demander aussi la priorité et l'échéance (facultatives)
-        Tache tache = gestionnaire.ajouterTache(titre, null, null);
+        try {
+            Priorite priorite = lirePriorite();
+            LocalDate echeance = lireEcheance();
 
-        System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");
+            Tache tache = gestionnaire.ajouterTache(titre, priorite, echeance);
+            System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");
+        } catch (AnnulationSaisie e) {
+            System.out.println("Ajout annulé : aucune tâche n'a été créée.");
+        }
     }
 
     private void afficherTaches() {
@@ -98,5 +108,58 @@ public class InterfaceConsole {
 
     private void pasEncoreDisponible(String recit) {
         System.out.println("Cette fonctionnalité n'est pas encore disponible (" + recit + ").");
+    }
+    // ----- Outils de saisie (US-02) -----
+
+    /**
+     * Signal interne : l'utilisateur a choisi d'annuler la saisie.
+     */
+    private static class AnnulationSaisie extends RuntimeException {
+    }
+
+    /**
+     * Demande la priorité jusqu'à obtenir une réponse valide (Entrée = Normale).
+     */
+    private Priorite lirePriorite() {
+        while (true) {
+            System.out.print("Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : ");
+            String saisie = scanner.nextLine().trim().toUpperCase();
+
+            switch (saisie) {
+                case "", "N" -> {
+                    return Priorite.NORMALE;
+                }
+                case "B" -> {
+                    return Priorite.BASSE;
+                }
+                case "E" -> {
+                    return Priorite.ELEVEE;
+                }
+                case "A" -> throw new AnnulationSaisie();
+                default -> System.out.println("Priorité inconnue : tapez B, N, E ou A.");
+            }
+        }
+    }
+
+    /**
+     * Demande l'échéance jusqu'à obtenir une date valide (Entrée = aucune échéance).
+     */
+    private LocalDate lireEcheance() {
+        while (true) {
+            System.out.print("Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : ");
+            String saisie = scanner.nextLine().trim();
+
+            if (saisie.isEmpty()) {
+                return null;
+            }
+            if (saisie.equalsIgnoreCase("A")) {
+                throw new AnnulationSaisie();
+            }
+            try {
+                return LocalDate.parse(saisie);
+            } catch (DateTimeParseException e) {
+                System.out.println("Date invalide : utilisez le format AAAA-MM-JJ avec une date qui existe (ex. 2026-11-30).");
+            }
+        }
     }
 }
