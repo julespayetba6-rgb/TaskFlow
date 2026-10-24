@@ -1,6 +1,7 @@
 package taskflow.service;
 
 import taskflow.modele.Priorite;
+import taskflow.modele.Statut;
 import taskflow.modele.Tache;
 import taskflow.persistance.DepotTaches;
 import taskflow.persistance.FichierCorrompuException;
@@ -51,10 +52,24 @@ public class GestionnaireTaches {
 
     // ----- Actions sur les tâches -----
 
-    /** Ajoute une tâche et la retourne (US-01, US-02). */
+    /**
+     * Ajoute une tâche et la retourne (US-01, US-02).
+     * Si la priorité est null, la priorité NORMALE est utilisée.
+     * Si l'échéance est null, la tâche n'a pas d'échéance.
+     *
+     * @throws IllegalArgumentException si le titre est vide ou composé uniquement d'espaces
+     */
     public Tache ajouterTache(String titre, Priorite priorite, LocalDate echeance) {
-        // TODO US-01, US-02
-        throw new UnsupportedOperationException("L'ajout n'est pas encore disponible (US-01).");
+        if (titre == null || titre.isBlank()) {
+            throw new IllegalArgumentException("Le titre est obligatoire et ne peut pas être vide.");
+        }
+
+        Priorite prioriteFinale = (priorite == null) ? Priorite.NORMALE : priorite;
+
+        Tache nouvelle = new Tache(prochainId, titre.trim(), prioriteFinale, echeance, Statut.A_FAIRE);
+        prochainId++;
+        taches.add(nouvelle);
+        return nouvelle;
     }
 
     /** Marque une tâche comme terminée (US-05). */

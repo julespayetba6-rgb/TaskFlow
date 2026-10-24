@@ -1,5 +1,6 @@
 package taskflow.console;
 
+import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
 import taskflow.modele.Tache;
 import taskflow.modele.Priorite;
