@@ -4,6 +4,8 @@ import taskflow.modele.Priorite;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
 
+import taskflow.modele.Statut;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
@@ -82,9 +84,22 @@ public class InterfaceConsole {
     }
 
     private void afficherTaches() {
-        // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible
-        pasEncoreDisponible("US-04");
+    var taches = gestionnaire.getTaches();
+
+    if (taches.isEmpty()) {
+        System.out.println("Aucune tâche pour le moment.");
+        return;
     }
+
+    System.out.println();
+    System.out.println("----- Vos tâches -----");
+    for (var t : taches) {
+        String statut = (t.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
+        String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
+        System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
+                statut, t.getId(), t.getTitre(), t.getPriorite().getLibelle(), echeance);
+    }
+}
 
     private void marquerTerminee() {
         // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
