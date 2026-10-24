@@ -112,8 +112,21 @@ public class InterfaceConsole {
     }
 
     private void gererEcheance() {
+        // US-07 : attribuer une échéance à une tâche existante
+        try {
+            System.out.print("Identifiant de la tâche : ");
+            int id = Integer.parseInt(scanner.nextLine().trim());
+            System.out.print("Échéance (AAAA-MM-JJ) : ");
+            LocalDate echeance = LocalDate.parse(scanner.nextLine().trim());
+            gestionnaire.definirEcheance(id, echeance);
+            System.out.println("Échéance enregistrée.");
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+        } catch (DateTimeParseException e) {
+            System.out.println("Erreur : la date doit être au format AAAA-MM-JJ.");
+        }
         // TODO US-07, US-08, US-09 : attribuer, modifier ou retirer l'échéance
-        pasEncoreDisponible("US-07");
+        // Attribuer une échéance à une tâche existante
     }
 
     private void sauvegarder() {
