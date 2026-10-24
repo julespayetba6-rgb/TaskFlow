@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 /**
- * Tests de US-13 et US-14, sans bibliothèque externe.
+ * Tests de US-13, US-14 et US-15, sans bibliothèque externe.
  * Exécution : java -cp out taskflow.persistance.TestChargement
  */
 public class TestChargement {
@@ -42,10 +42,31 @@ public class TestChargement {
         List<Tache> vide = new FichierTaches(dossier.resolve("absent.txt")).charger();
         verifier("US-14 liste vide", vide.isEmpty());
 
+        // US-15 : chaque cas de fichier mal formé déclenche l'alarme et ne modifie pas le fichier
+        verifierCorrompu(dossier, "ligne incomplète", "1;ELEVEE;;A_FAIRE\n");
+        verifierCorrompu(dossier, "priorité inconnue", "1;URGENTE;;A_FAIRE;Titre\n");
+        verifierCorrompu(dossier, "statut inconnu", "1;BASSE;;EN_COURS;Titre\n");
+        verifierCorrompu(dossier, "date invalide", "1;BASSE;2026-13-45;A_FAIRE;Titre\n");
+        verifierCorrompu(dossier, "id non numérique", "abc;BASSE;;A_FAIRE;Titre\n");
+        verifierCorrompu(dossier, "id en double", "1;BASSE;;A_FAIRE;A\n1;BASSE;;A_FAIRE;B\n");
+        verifierCorrompu(dossier, "titre vide", "1;BASSE;;A_FAIRE;\n");
+
         System.out.println(echecs == 0 ? "Tous les tests passent." : echecs + " test(s) en échec.");
         if (echecs > 0) {
             System.exit(1);
         }
+    }
+
+    private static void verifierCorrompu(Path dossier, String cas, String contenu) throws Exception {
+        Path fichier = ecrire(dossier, "corrompu.txt", contenu);
+        try {
+            new FichierTaches(fichier).charger();
+            verifier("US-15 " + cas + " : exception attendue", false);
+        } catch (FichierCorrompuException e) {
+            verifier("US-15 " + cas + " : message clair", e.getMessage().contains("mal formé (ligne "));
+        }
+        String apres = Files.readString(fichier, StandardCharsets.UTF_8);
+        verifier("US-15 " + cas + " : fichier non modifié", apres.equals(contenu));
     }
 
     private static Path ecrire(Path dossier, String nom, String contenu) throws Exception {
