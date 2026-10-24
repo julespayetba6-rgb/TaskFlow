@@ -1,17 +1,31 @@
 package taskflow.persistance;
 
+import taskflow.modele.Priorite;
+import taskflow.modele.Statut;
 import taskflow.modele.Tache;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Sauvegarde les tâches dans un fichier texte local.
- * Format du fichier : voir le README (à compléter par US-10).
+ * Format du fichier (défini par US-10) : texte UTF-8, une tâche par ligne,
+ *   id;priorite;echeance;statut;titre
+ * avec l'échéance au format AAAA-MM-JJ, ou vide si la tâche n'en a pas.
+ * Exemple : 2;BASSE;;A_FAIRE;Mettre à jour le guide
  */
 public class FichierTaches implements DepotTaches {
+
+    private static final String SEPARATEUR = ";";
+    private static final int NB_CHAMPS = 5;
 
     private final Path chemin;
 
@@ -25,8 +39,85 @@ public class FichierTaches implements DepotTaches {
 
     @Override
     public List<Tache> charger() throws FichierCorrompuException {
-        // TODO US-13, US-14, US-15 : lire le fichier et reconstruire les tâches.
-        return new ArrayList<>();
+        List<Tache> taches = new ArrayList<>();
+
+        // US-14 : pas encore de fichier, on démarre avec une liste vide
+        if (!Files.exists(chemin)) {
+            return taches;
+        }
+
+        // US-15 : on ne fait que lire, le fichier n'est jamais modifié ici
+        List<String> lignes;
+        try {
+            lignes = Files.readAllLines(chemin, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new FichierCorrompuException("le fichier " + chemin + " est illisible.", e);
+        }
+
+        // US-13 : on reconstruit chaque tâche
+        Set<Integer> idsVus = new HashSet<>();
+        for (int i = 0; i < lignes.size(); i++) {
+            String ligne = lignes.get(i);
+            if (ligne.isBlank()) {
+                continue;
+            }
+            Tache tache = lireLigne(ligne, i + 1);
+            if (!idsVus.add(tache.getId())) {
+                throw erreur(i + 1, "l'identifiant " + tache.getId() + " est en double");
+            }
+            taches.add(tache);
+        }
+        return taches;
+    }
+
+    /** Transforme une ligne du fichier en tâche, ou déclenche l'alarme si elle est mal formée. */
+    private Tache lireLigne(String ligne, int numero) throws FichierCorrompuException {
+        String[] champs = ligne.split(SEPARATEUR, NB_CHAMPS);
+        if (champs.length < NB_CHAMPS) {
+            throw erreur(numero, "ligne incomplète (" + NB_CHAMPS + " champs attendus)");
+        }
+
+        int id;
+        try {
+            id = Integer.parseInt(champs[0].trim());
+        } catch (NumberFormatException e) {
+            throw erreur(numero, "identifiant non numérique « " + champs[0] + " »");
+        }
+
+        Priorite priorite;
+        try {
+            priorite = Priorite.valueOf(champs[1].trim());
+        } catch (IllegalArgumentException e) {
+            throw erreur(numero, "priorité inconnue « " + champs[1] + " »");
+        }
+
+        LocalDate echeance = null; // vide = pas d'échéance
+        if (!champs[2].isBlank()) {
+            try {
+                echeance = LocalDate.parse(champs[2].trim());
+            } catch (DateTimeParseException e) {
+                throw erreur(numero, "date invalide « " + champs[2] + " »");
+            }
+        }
+
+        Statut statut;
+        try {
+            statut = Statut.valueOf(champs[3].trim());
+        } catch (IllegalArgumentException e) {
+            throw erreur(numero, "statut inconnu « " + champs[3] + " »");
+        }
+
+        String titre = champs[4];
+        if (titre.isBlank()) {
+            throw erreur(numero, "titre vide");
+        }
+
+        return new Tache(id, titre, priorite, echeance, statut);
+    }
+
+    private FichierCorrompuException erreur(int numero, String probleme) {
+        return new FichierCorrompuException(
+                "le fichier " + chemin + " est mal formé (ligne " + numero + " : " + probleme + ").");
     }
 
     @Override
