@@ -1,0 +1,79 @@
+[1mdiff --git a/src/taskflow/console/InterfaceConsole.java b/src/taskflow/console/InterfaceConsole.java[m
+[1mindex 96d1a81..74d9d96 100644[m
+[1m--- a/src/taskflow/console/InterfaceConsole.java[m
+[1m+++ b/src/taskflow/console/InterfaceConsole.java[m
+[36m@@ -63,9 +63,73 @@[m [mpublic class InterfaceConsole {[m
+     // ----- Une méthode par option du menu -----[m
+ [m
+     private void ajouterTache() {[m
+[31m-        // TODO US-01, US-02 : lire le titre, la priorité et l'échéance,[m
+[32m+[m[32m        // TODO US-02 : demander aussi la priorité et l'échéance (facultatives)[m
+[32m+[m[32m        Tache tache = gestionnaire.ajouterTache(titre, null, null);[m
+[32m+[m[32m        try {[m
+[32m+[m[32m            Priorite priorite = lirePriorite();[m
+[32m+[m[32m            LocalDate echeance = lireEcheance();[m
+[32m+[m
+[32m+[m[32m            System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");[m
+[32m+[m[32m            Tache tache = gestionnaire.ajouterTache(titre, priorite, echeance);[m
+[32m+[m[32m            System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");[m
+[32m+[m[32m        } catch (AnnulationSaisie e) {[m
+[32m+[m[32m            System.out.println("Ajout annulé : aucune tâche n'a été créée.");[m
+[32m+[m[32m        }[m
+     }[m
+[32m+[m[32m// ----- Outils de saisie (US-02) -----[m
+[32m+[m
+[32m+[m[32m    /**[m
+[32m+[m[32m     * Signal interne : l'utilisateur a choisi d'annuler la saisie.[m
+[32m+[m[32m     */[m
+[32m+[m[32m    private static class AnnulationSaisie extends RuntimeException {[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    /**[m
+[32m+[m[32m     * Demande la priorité jusqu'à obtenir une réponse valide (Entrée = Normale).[m
+[32m+[m[32m     */[m
+[32m+[m[32m    private Priorite lirePriorite() {[m
+[32m+[m[32m        while (true) {[m
+[32m+[m[32m            System.out.print("Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : ");[m
+[32m+[m[32m            String saisie = scanner.nextLine().trim().toUpperCase();[m
+ [m
+[32m+[m[32m            switch (saisie) {[m
+[32m+[m[32m                case "", "N" -> {[m
+[32m+[m[32m                    return Priorite.NORMALE;[m
+[32m+[m[32m                }[m
+[32m+[m[32m                case "B" -> {[m
+[32m+[m[32m                    return Priorite.BASSE;[m
+[32m+[m[32m                }[m
+[32m+[m[32m                case "E" -> {[m
+[32m+[m[32m                    return Priorite.ELEVEE;[m
+[32m+[m[32m                }[m
+[32m+[m[32m                case "A" -> throw new AnnulationSaisie();[m
+[32m+[m[32m                default -> System.out.println("Priorité inconnue : tapez B, N, E ou A.");[m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    /**[m
+[32m+[m[32m     * Demande l'échéance jusqu'à obtenir une date valide (Entrée = aucune échéance).[m
+[32m+[m[32m     */[m
+[32m+[m[32m    private LocalDate lireEcheance() {[m
+[32m+[m[32m        while (true) {[m
+[32m+[m[32m            System.out.print("Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : ");[m
+[32m+[m[32m            String saisie = scanner.nextLine().trim();[m
+[32m+[m
+[32m+[m[32m            if (saisie.isEmpty()) {[m
+[32m+[m[32m                return null;[m
+[32m+[m[32m            }[m
+[32m+[m[32m            if (saisie.equalsIgnoreCase("A")) {[m
+[32m+[m[32m                throw new AnnulationSaisie();[m
+[32m+[m[32m            }[m
+[32m+[m[32m            try {[m
+[32m+[m[32m                return LocalDate.parse(saisie);[m
+[32m+[m[32m            } catch (DateTimeParseException e) {[m
+[32m+[m[32m                System.out.println("Date invalide : utilisez le format AAAA-MM-JJ avec une date qui existe (ex. 2026-11-30).");[m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+[32m+[m[32m}[m
+     private void afficherTaches() {[m
+         // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible[m
+ [m
