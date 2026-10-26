@@ -85,16 +85,15 @@ public class GestionnaireTaches {
     }
 
     /** Attribue ou modifie l'échéance d'une tâche (US-07, US-08). */
+    /** Modifie l'échéance d'une tâche qui en a déjà une (US-08). */
     public void modifierEcheance(int id, LocalDate nouvelleEcheance) {
-        Tache tache = trouverTache(id); // adapter au nom réel de ta méthode de recherche par ID
-        if (tache == null) {
-            throw new IllegalArgumentException("Tâche introuvable : " + id);
-        }
+        Tache tache = trouverTache(id);
         if (tache.getEcheance() == null) {
             throw new IllegalArgumentException("La tâche " + id + " n'a pas d'échéance à modifier (utiliser US-07).");
         }
         definirEcheance(id, nouvelleEcheance); // réutilise la validation de US-07
     }
+
 
 
     /** Recherche une tâche par son identifiant ; lève une exception si elle n'existe pas. */
@@ -119,10 +118,15 @@ public class GestionnaireTaches {
     // TODO US-07, US-08
 
     /** Retire l'échéance d'une tâche (US-09). */
+    /** Retire l'échéance d'une tâche existante (US-09). */
     public void retirerEcheance(int id) {
-        // TODO US-09
-        throw new UnsupportedOperationException("Pas encore disponible (US-09).");
+        Tache tache = trouverTache(id); // lève IllegalArgumentException si l'ID est inconnu
+        if (tache.getEcheance() == null) {
+            throw new IllegalArgumentException("La tâche " + id + " n'a pas d'échéance à retirer.");
+        }
+        tache.setEcheance(null);
     }
+
 
 
 }

@@ -125,14 +125,21 @@ public class InterfaceConsole {
 
             System.out.println("1. Attribuer une échéance");
             System.out.println("2. Modifier l'échéance");
+            System.out.println("3. Retirer l'échéance");
             System.out.print("Votre choix : ");
             String choix = scanner.nextLine().trim();
 
-            if (!choix.equals("1") && !choix.equals("2")) {
+            if (!choix.equals("1") && !choix.equals("2") && !choix.equals("3")) {
                 System.out.println("Erreur : choix invalide.");
                 return;
             }
 
+            // US-09 : retirer l'échéance d'une tâche existante
+            if (choix.equals("3")) {
+                gestionnaire.retirerEcheance(id);
+                System.out.println("Échéance retirée.");
+                return;
+            }
             System.out.print("Échéance (AAAA-MM-JJ) : ");
             String echeanceStr = scanner.nextLine().trim();
             LocalDate echeance = LocalDate.parse(echeanceStr);
@@ -152,8 +159,9 @@ public class InterfaceConsole {
             // ID inexistant, ou modification (US-08) d'une tâche sans échéance préalable
             System.out.println("Erreur : " + e.getMessage());
         }
-        // TODO US-09 : retirer l'échéance
-    }
+        // TODO US-09 : retirer l'échéance integre le alors
+
+}
 
 
     /**
