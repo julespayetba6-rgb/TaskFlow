@@ -1,9 +1,14 @@
 package taskflow.console;
 
+import taskflow.modele.Priorite;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
 import java.io.IOException;
 
+import taskflow.modele.Statut;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 /**
@@ -20,7 +25,9 @@ public class InterfaceConsole {
         this.gestionnaire = gestionnaire;
     }
 
-    /** Boucle principale : affiche le menu jusqu'à ce que l'utilisateur quitte. */
+    /**
+     * Boucle principale : affiche le menu jusqu'à ce que l'utilisateur quitte.
+     */
     public void demarrer() {
         boolean continuer = true;
         while (continuer) {
@@ -36,7 +43,7 @@ public class InterfaceConsole {
                     case "6" -> sauvegarder();
                     case "0" -> continuer = false;
                     default -> {
-                        // TODO US-03 : afficher un message clair pour un choix invalide
+                        System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
                     }
                 }
             } catch (IllegalArgumentException | UnsupportedOperationException e) {
@@ -44,7 +51,7 @@ public class InterfaceConsole {
                 System.out.println("Erreur : " + e.getMessage());
             }
         }
-        // TODO US-03 : afficher un message d'au revoir
+        System.out.println("Au revoir ! Fermeture de TaskFlow.");
     }
 
     private void afficherMenu() {
@@ -66,16 +73,34 @@ public class InterfaceConsole {
         System.out.print("Titre de la tâche : ");
         String titre = scanner.nextLine();
 
-        // TODO US-02 : demander aussi la priorité et l'échéance (facultatives)
-        Tache tache = gestionnaire.ajouterTache(titre, null, null);
+        try {
+            Priorite priorite = lirePriorite();
+            LocalDate echeance = lireEcheance();
 
-        System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");
+            Tache tache = gestionnaire.ajouterTache(titre, priorite, echeance);
+            System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");
+        } catch (AnnulationSaisie e) {
+            System.out.println("Ajout annulé : aucune tâche n'a été créée.");
+        }
     }
 
     private void afficherTaches() {
-        // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible
-        pasEncoreDisponible("US-04");
+    var taches = gestionnaire.getTaches();
+
+    if (taches.isEmpty()) {
+        System.out.println("Aucune tâche pour le moment.");
+        return;
     }
+
+    System.out.println();
+    System.out.println("----- Vos tâches -----");
+    for (var t : taches) {
+        String statut = (t.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
+        String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
+        System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
+                statut, t.getId(), t.getTitre(), t.getPriorite().getLibelle(), echeance);
+    }
+}
 
     private void marquerTerminee() {
         // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
@@ -88,8 +113,21 @@ public class InterfaceConsole {
     }
 
     private void gererEcheance() {
+        // US-07 : attribuer une échéance à une tâche existante
+        try {
+            System.out.print("Identifiant de la tâche : ");
+            int id = Integer.parseInt(scanner.nextLine().trim());
+            System.out.print("Échéance (AAAA-MM-JJ) : ");
+            LocalDate echeance = LocalDate.parse(scanner.nextLine().trim());
+            gestionnaire.definirEcheance(id, echeance);
+            System.out.println("Échéance enregistrée.");
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+        } catch (DateTimeParseException e) {
+            System.out.println("Erreur : la date doit être au format AAAA-MM-JJ.");
+        }
         // TODO US-07, US-08, US-09 : attribuer, modifier ou retirer l'échéance
-        pasEncoreDisponible("US-07");
+        // Attribuer une échéance à une tâche existante
     }
 
     private void sauvegarder() {
@@ -108,5 +146,58 @@ public class InterfaceConsole {
 
     private void pasEncoreDisponible(String recit) {
         System.out.println("Cette fonctionnalité n'est pas encore disponible (" + recit + ").");
+    }
+    // ----- Outils de saisie (US-02) -----
+
+    /**
+     * Signal interne : l'utilisateur a choisi d'annuler la saisie.
+     */
+    private static class AnnulationSaisie extends RuntimeException {
+    }
+
+    /**
+     * Demande la priorité jusqu'à obtenir une réponse valide (Entrée = Normale).
+     */
+    private Priorite lirePriorite() {
+        while (true) {
+            System.out.print("Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : ");
+            String saisie = scanner.nextLine().trim().toUpperCase();
+
+            switch (saisie) {
+                case "", "N" -> {
+                    return Priorite.NORMALE;
+                }
+                case "B" -> {
+                    return Priorite.BASSE;
+                }
+                case "E" -> {
+                    return Priorite.ELEVEE;
+                }
+                case "A" -> throw new AnnulationSaisie();
+                default -> System.out.println("Priorité inconnue : tapez B, N, E ou A.");
+            }
+        }
+    }
+
+    /**
+     * Demande l'échéance jusqu'à obtenir une date valide (Entrée = aucune échéance).
+     */
+    private LocalDate lireEcheance() {
+        while (true) {
+            System.out.print("Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : ");
+            String saisie = scanner.nextLine().trim();
+
+            if (saisie.isEmpty()) {
+                return null;
+            }
+            if (saisie.equalsIgnoreCase("A")) {
+                throw new AnnulationSaisie();
+            }
+            try {
+                return LocalDate.parse(saisie);
+            } catch (DateTimeParseException e) {
+                System.out.println("Date invalide : utilisez le format AAAA-MM-JJ avec une date qui existe (ex. 2026-11-30).");
+            }
+        }
     }
 }
