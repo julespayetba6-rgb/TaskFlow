@@ -35,7 +35,8 @@ public class GestionnaireTaches {
     public void charger() throws FichierCorrompuException {
         taches.clear();
         taches.addAll(depot.charger());
-        // TODO US-12 : prochainId = (plus grand identifiant chargé) + 1
+        // US-12 : le prochain identifiant suit le plus grand identifiant chargé.
+        prochainId = taches.stream().mapToInt(Tache::getId).max().orElse(0) + 1;
     }
 
     /** Sauvegarde toutes les tâches (US-10, US-11). */
