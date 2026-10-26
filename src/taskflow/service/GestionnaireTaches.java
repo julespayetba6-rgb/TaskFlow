@@ -85,14 +85,17 @@ public class GestionnaireTaches {
     }
 
     /** Attribue ou modifie l'échéance d'une tâche (US-07, US-08). */
-    public void definirEcheance(int id, LocalDate echeance) {
-
-        if (echeance == null) {
-            throw new IllegalArgumentException("L'échéance ne peut pas être vide.");
+    public void modifierEcheance(int id, LocalDate nouvelleEcheance) {
+        Tache tache = trouverTache(id); // adapter au nom réel de ta méthode de recherche par ID
+        if (tache == null) {
+            throw new IllegalArgumentException("Tâche introuvable : " + id);
         }
-        Tache tache = trouverTache(id);
-        tache.setEcheance(echeance);
+        if (tache.getEcheance() == null) {
+            throw new IllegalArgumentException("La tâche " + id + " n'a pas d'échéance à modifier (utiliser US-07).");
+        }
+        definirEcheance(id, nouvelleEcheance); // réutilise la validation de US-07
     }
+
 
     /** Recherche une tâche par son identifiant ; lève une exception si elle n'existe pas. */
     private Tache trouverTache(int id) {
@@ -103,6 +106,14 @@ public class GestionnaireTaches {
         }
         throw new IllegalArgumentException("Aucune tâche ne porte l'identifiant " + id + ".");
     }
+    /** Attribue une échéance à une tâche existante (US-07). Sert aussi à la modification (US-08). */
+    public void definirEcheance(int id, LocalDate echeance) {
+        Tache tache = trouverTache(id); // lève déjà une IllegalArgumentException si l'ID est inconnu
+        if (echeance == null) {
+            throw new IllegalArgumentException("La date d'échéance est obligatoire (format AAAA-MM-JJ).");
+        }
+        tache.setEcheance(echeance); // vérifier le nom réel du setter dans Tache.java
+    }
 
 
     // TODO US-07, US-08
@@ -112,6 +123,7 @@ public class GestionnaireTaches {
         // TODO US-09
         throw new UnsupportedOperationException("Pas encore disponible (US-09).");
     }
+
 
 }
 

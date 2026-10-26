@@ -90,8 +90,15 @@ public class InterfaceConsole {
     private void afficherTaches() {
         // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible
         pasEncoreDisponible("US-04");
-    }
+        var taches = gestionnaire.getTaches();
 
+        if (taches.isEmpty()) {
+            System.out.println("Aucune tâche pour le moment.");
+            return;
+        }
+
+
+        }
     /**
      * US-05 : marquer une tâche comme terminée.
      */
@@ -116,19 +123,38 @@ public class InterfaceConsole {
             System.out.print("Identifiant de la tâche : ");
             int id = Integer.parseInt(scanner.nextLine().trim());
 
+            System.out.println("1. Attribuer une échéance");
+            System.out.println("2. Modifier l'échéance");
+            System.out.print("Votre choix : ");
+            String choix = scanner.nextLine().trim();
+
+            if (!choix.equals("1") && !choix.equals("2")) {
+                System.out.println("Erreur : choix invalide.");
+                return;
+            }
+
             System.out.print("Échéance (AAAA-MM-JJ) : ");
             String echeanceStr = scanner.nextLine().trim();
             LocalDate echeance = LocalDate.parse(echeanceStr);
 
-            gestionnaire.definirEcheance(id, echeance);
-            System.out.println("Échéance enregistrée.");
+            if (choix.equals("1")) {
+                gestionnaire.definirEcheance(id, echeance);
+                System.out.println("Échéance enregistrée.");
+            } else {
+                gestionnaire.modifierEcheance(id, echeance);
+                System.out.println("Échéance modifiée.");
+            }
         } catch (NumberFormatException e) {
             System.out.println("Erreur : l'identifiant doit être un nombre entier.");
         } catch (DateTimeParseException e) {
             System.out.println("Erreur : la date doit être au format AAAA-MM-JJ.");
+        } catch (IllegalArgumentException e) {
+            // ID inexistant, ou modification (US-08) d'une tâche sans échéance préalable
+            System.out.println("Erreur : " + e.getMessage());
         }
-        // TODO US-07, US-08, US-09 : attribuer, modifier ou retirer l'échéance
+        // TODO US-09 : retirer l'échéance
     }
+
 
     /**
      * US-10 : sauvegarder les données.
