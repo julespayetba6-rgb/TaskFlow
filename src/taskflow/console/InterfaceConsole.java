@@ -103,7 +103,7 @@ public class InterfaceConsole {
 }
 
     private void marquerTerminee() {
-        // US-05 : marquer une tâche comme terminée
+    
         if (gestionnaire.getTaches().isEmpty()) {
             System.out.println("Aucune tâche à marquer comme terminée.");
             return;
@@ -120,10 +120,9 @@ public class InterfaceConsole {
             gestionnaire.marquerTerminee(id);
             System.out.println("La tâche #" + id + " est maintenant terminée.");
         } catch (NumberFormatException e) {
-            System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+            System.out.println("Erreur : " + e.getMessage());
         }
     
-        pasEncoreDisponible("US-05");
     }
 
     private void modifierPriorite() {
