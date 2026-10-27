@@ -103,7 +103,26 @@ public class InterfaceConsole {
 }
 
     private void marquerTerminee() {
-        // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
+        // US-05 : marquer une tâche comme terminée
+        if (gestionnaire.getTaches().isEmpty()) {
+            System.out.println("Aucune tâche à marquer comme terminée.");
+            return;
+        }
+        System.out.print("Identifiant de la tâche terminée [A = annuler] : ");
+        String saisie = scanner.nextLine().trim();
+
+        if (saisie.equalsIgnoreCase("A")) {
+            System.out.println("Opération annulée.");
+            return;
+        }
+        try {
+            int id = Integer.parseInt(saisie);
+            gestionnaire.marquerTerminee(id);
+            System.out.println("La tâche #" + id + " est maintenant terminée.");
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+        }
+    
         pasEncoreDisponible("US-05");
     }
 
