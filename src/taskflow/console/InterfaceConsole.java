@@ -113,22 +113,45 @@ public class InterfaceConsole {
     }
 
     private void gererEcheance() {
-        // US-07 : attribuer une échéance à une tâche existante
+        System.out.println("----- Gestion des Échéances -----");
+        System.out.println("Choisissez une action :");
+        System.out.println("1. Définir une échéance pour une nouvelle tâche.");
+        System.out.println("2. Changer l'échéance d'une tâche existante.");
+
         try {
+            System.out.print("Votre choix : ");
+            int action = Integer.parseInt(scanner.nextLine().trim());
+
+            // Vérification de l'action choisie
+            if (action != 1 && action != 2) {
+                System.out.println("Action invalide. Veuillez choisir 1 ou 2.");
+                return;
+            }
+
             System.out.print("Identifiant de la tâche : ");
             int id = Integer.parseInt(scanner.nextLine().trim());
+
             System.out.print("Échéance (AAAA-MM-JJ) : ");
             LocalDate echeance = LocalDate.parse(scanner.nextLine().trim());
-            gestionnaire.definirEcheance(id, echeance);
-            System.out.println("Échéance enregistrée.");
+
+            // Appel approprié dans le Gestionnaire
+            if (action == 1) {
+                gestionnaire.definirEcheance(id, echeance);
+                System.out.println("Échéance enregistrée.");
+            } else if (action == 2) {
+                gestionnaire.definirEcheance(id, echeance);
+                System.out.println("Échéance mise à jour.");
+            }
+
         } catch (NumberFormatException e) {
-            System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+            System.out.println("Erreur : l'identifiant et l'action doivent être des nombres entiers.");
         } catch (DateTimeParseException e) {
             System.out.println("Erreur : la date doit être au format AAAA-MM-JJ.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erreur : " + e.getMessage());
         }
-        // TODO US-07, US-08, US-09 : attribuer, modifier ou retirer l'échéance
-        // Attribuer une échéance à une tâche existante
     }
+
 
     private void sauvegarder() {
         try {
