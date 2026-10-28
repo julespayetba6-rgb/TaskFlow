@@ -126,9 +126,32 @@ public class InterfaceConsole {
     }
 
     private void modifierPriorite() {
-        // TODO US-06 : lire l'identifiant et la priorité, puis appeler gestionnaire.changerPriorite(...)
-        pasEncoreDisponible("US-06");
+    if (gestionnaire.getTaches().isEmpty()) {
+        System.out.println("Aucune tâche à modifier.");
+        return;
     }
+
+    System.out.print("Identifiant de la tâche [A = annuler] : ");
+    String saisie = scanner.nextLine().trim();
+
+    if (saisie.equalsIgnoreCase("A")) {
+        System.out.println("Opération annulée.");
+        return;
+    }
+
+    try {
+        int id = Integer.parseInt(saisie);
+        Priorite priorite = lirePriorite();
+
+        gestionnaire.changerPriorite(id, priorite);
+        System.out.println("La priorité de la tâche #" + id + " est maintenant : "
+                + priorite.getLibelle() + ".");
+    } catch (NumberFormatException e) {
+        System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+    } catch (AnnulationSaisie e) {
+        System.out.println("Opération annulée.");
+    }
+}
 
     private void gererEcheance() {
         System.out.println("----- Gestion des Échéances -----");
@@ -185,9 +208,7 @@ public class InterfaceConsole {
     }
 
 
-    private void pasEncoreDisponible(String recit) {
-        System.out.println("Cette fonctionnalité n'est pas encore disponible (" + recit + ").");
-    }
+    
     // ----- Outils de saisie (US-02) -----
 
     /**
