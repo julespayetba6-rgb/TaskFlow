@@ -3,6 +3,9 @@ package taskflow.console;
 import taskflow.modele.Priorite;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
+import java.io.IOException;
+
+import taskflow.modele.Statut;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -82,9 +85,22 @@ public class InterfaceConsole {
     }
 
     private void afficherTaches() {
-        // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible
-        pasEncoreDisponible("US-04");
+    var taches = gestionnaire.getTaches();
+
+    if (taches.isEmpty()) {
+        System.out.println("Aucune tâche pour le moment.");
+        return;
     }
+
+    System.out.println();
+    System.out.println("----- Vos tâches -----");
+    for (var t : taches) {
+        String statut = (t.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
+        String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
+        System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
+                statut, t.getId(), t.getTitre(), t.getPriorite().getLibelle(), echeance);
+    }
+}
 
     private void marquerTerminee() {
         // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
@@ -97,14 +113,36 @@ public class InterfaceConsole {
     }
 
     private void gererEcheance() {
+        // US-07 : attribuer une échéance à une tâche existante
+        try {
+            System.out.print("Identifiant de la tâche : ");
+            int id = Integer.parseInt(scanner.nextLine().trim());
+            System.out.print("Échéance (AAAA-MM-JJ) : ");
+            LocalDate echeance = LocalDate.parse(scanner.nextLine().trim());
+            gestionnaire.definirEcheance(id, echeance);
+            System.out.println("Échéance enregistrée.");
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+        } catch (DateTimeParseException e) {
+            System.out.println("Erreur : la date doit être au format AAAA-MM-JJ.");
+        }
         // TODO US-07, US-08, US-09 : attribuer, modifier ou retirer l'échéance
-        pasEncoreDisponible("US-07");
+        // Attribuer une échéance à une tâche existante
     }
 
     private void sauvegarder() {
-        // TODO US-10, US-11 : appeler gestionnaire.sauvegarder() et gérer l'échec
-        pasEncoreDisponible("US-10");
+        try {
+            gestionnaire.sauvegarder();
+            // Affiché seulement si la sauvegarde n'a pas échoué.
+            int nombre = gestionnaire.getTaches().size();
+            System.out.println("Sauvegarde réussie : " + nombre
+                    + (nombre > 1 ? " tâches enregistrées." : " tâche enregistrée."));
+        } catch (IOException e) {
+            System.out.println("Erreur : impossible d'écrire dans le fichier de données.");
+            System.out.println("Les modifications n'ont pas été sauvegardées.");
+        }
     }
+
 
     private void pasEncoreDisponible(String recit) {
         System.out.println("Cette fonctionnalité n'est pas encore disponible (" + recit + ").");
