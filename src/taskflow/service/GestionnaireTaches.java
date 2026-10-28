@@ -92,7 +92,7 @@ public class GestionnaireTaches {
     public void definirEcheance(int id, LocalDate echeance) {
         if (echeance == null) {
             throw new IllegalArgumentException("L'échéance ne peut pas être vide.");
-        }
+        
 
         // Recherche de la tâche par son identifiant
         Tache tache = trouverTache(id);
