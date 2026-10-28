@@ -30,9 +30,17 @@ public class FichierTaches implements DepotTaches {
 
     @Override
     public List<Tache> charger() throws FichierCorrompuException {
-        // TODO US-13, US-14, US-15 : lire le fichier et reconstruire les tâches.
-        return new ArrayList<>();
+        List<Tache> taches = new ArrayList<>();
+
+        // US-14 : pas encore de fichier, on démarre avec une liste vide
+        if (!Files.exists(chemin)) {
+            return taches;
+        }
+
+        // TODO US-13 : lire le fichier et reconstruire les tâches.
+        return taches;
     }
+
     @Override
     public void sauvegarder(List<Tache> taches) throws IOException {
         List<String> lignes = new ArrayList<>();
