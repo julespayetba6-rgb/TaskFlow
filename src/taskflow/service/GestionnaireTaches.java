@@ -98,7 +98,6 @@ public class GestionnaireTaches {
 
         // Définit la nouvelle échéance
         tache.setEcheance(echeance);
-        System.out.println("L'échéance de la tâche avec l'identifiant " + id + " a été mise à jour à " + echeance + ".");
     }
 
 
