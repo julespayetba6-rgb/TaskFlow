@@ -103,8 +103,26 @@ public class InterfaceConsole {
 }
 
     private void marquerTerminee() {
-        // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
-        pasEncoreDisponible("US-05");
+    
+        if (gestionnaire.getTaches().isEmpty()) {
+            System.out.println("Aucune tâche à marquer comme terminée.");
+            return;
+        }
+        System.out.print("Identifiant de la tâche terminée [A = annuler] : ");
+        String saisie = scanner.nextLine().trim();
+
+        if (saisie.equalsIgnoreCase("A")) {
+            System.out.println("Opération annulée.");
+            return;
+        }
+        try {
+            int id = Integer.parseInt(saisie);
+            gestionnaire.marquerTerminee(id);
+            System.out.println("La tâche #" + id + " est maintenant terminée.");
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+    
     }
 
     private void modifierPriorite() {

@@ -73,15 +73,17 @@ public class GestionnaireTaches {
         return nouvelle;
     }
 
-    /** Marque une tâche comme terminée (US-05). */
-    public void marquerTerminee(int id) {
-        // TODO US-05
-        throw new UnsupportedOperationException("Pas encore disponible (US-05).");
-    }
 
-    /** Change la priorité d'une tâche (US-06). */
+    public void marquerTerminee(int id) {
+    Tache tache = trouverTache(id);       
+    tache.setStatut(Statut.TERMINEE);
+}
+        
+    
+
+
     public void changerPriorite(int id, Priorite nouvellePriorite) {
-        // TODO US-06
+
         throw new UnsupportedOperationException("Pas encore disponible (US-06).");
     }
 
