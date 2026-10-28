@@ -102,7 +102,6 @@ public class GestionnaireTaches {
     
         // Définit la nouvelle échéance
         tache.setEcheance(echeance);
-        System.out.println("L'échéance de la tâche avec l'identifiant " + id + " a été mise à jour à " + echeance + ".");
     }
     
 
@@ -116,14 +115,17 @@ public class GestionnaireTaches {
         throw new IllegalArgumentException("Aucune tâche ne porte l'identifiant " + id + ".");
     }
 
-
-    // TODO US-07, US-08
-
     /** Retire l'échéance d'une tâche (US-09). */
     public void retirerEcheance(int id) {
-        // TODO US-09
-        throw new UnsupportedOperationException("Pas encore disponible (US-09).");
+        Tache tache = trouverTache(id);
+        if (tache == null) {
+            throw new IllegalArgumentException("Identifiant de tâche inconnu : " + id);
+        }
+
+        tache.setEcheance(null);  // Suppression de l'échéance
+
     }
+
 
 }
 

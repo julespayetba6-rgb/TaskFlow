@@ -157,31 +157,39 @@ public class InterfaceConsole {
         System.out.println("----- Gestion des Échéances -----");
         System.out.println("Choisissez une action :");
         System.out.println("1. Définir une échéance pour une nouvelle tâche.");
-        System.out.println("2. Changer l'échéance d'une tâche existante.");
+        System.out.println("2. Modifier l'échéance d'une tâche existante."); // Option modifiée
+        System.out.println("3. Retirer l'échéance d'une tâche existante.");
 
         try {
             System.out.print("Votre choix : ");
             int action = Integer.parseInt(scanner.nextLine().trim());
 
             // Vérification de l'action choisie
-            if (action != 1 && action != 2) {
-                System.out.println("Action invalide. Veuillez choisir 1 ou 2.");
+            if (action < 1 || action > 3) {
+                System.out.println("Action invalide. Veuillez choisir entre 1 et 3.");
                 return;
             }
 
             System.out.print("Identifiant de la tâche : ");
             int id = Integer.parseInt(scanner.nextLine().trim());
 
-            System.out.print("Échéance (AAAA-MM-JJ) : ");
-            LocalDate echeance = LocalDate.parse(scanner.nextLine().trim());
+            if (action == 1 || action == 2) {
+                // Demande d'échéance uniquement pour définir ou modifier
+                System.out.print("Échéance (AAAA-MM-JJ) : ");
+                LocalDate echeance = LocalDate.parse(scanner.nextLine().trim());
 
-            // Appel approprié dans le Gestionnaire
-            if (action == 1) {
-                gestionnaire.definirEcheance(id, echeance);
-                System.out.println("Échéance enregistrée.");
-            } else if (action == 2) {
-                gestionnaire.definirEcheance(id, echeance);
-                System.out.println("Échéance mise à jour.");
+                // Appel approprié dans le Gestionnaire
+                if (action == 1) {
+                    gestionnaire.definirEcheance(id, echeance);
+                    System.out.println("Échéance enregistrée.");
+                } else if (action == 2) {
+                    gestionnaire.definirEcheance(id, echeance);  // Utilisation de la même méthode
+                    System.out.println("Échéance modifiée."); // Message de confirmation
+                }
+            } else if (action == 3) {
+                // Retirer l'échéance
+                gestionnaire.retirerEcheance(id);
+                System.out.println("L'échéance de la tâche avec l'identifiant " + id + " a été retirée. Échéance actuelle : aucune.");
             }
 
         } catch (NumberFormatException e) {
@@ -192,6 +200,9 @@ public class InterfaceConsole {
             System.out.println("Erreur : " + e.getMessage());
         }
     }
+
+
+
 
 
     private void sauvegarder() {
