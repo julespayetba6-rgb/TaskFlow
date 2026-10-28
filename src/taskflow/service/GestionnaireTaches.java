@@ -84,7 +84,8 @@ public class GestionnaireTaches {
 
     public void changerPriorite(int id, Priorite nouvellePriorite) {
 
-        throw new UnsupportedOperationException("Pas encore disponible (US-06).");
+        Tache tache = trouverTache(id);
+        tache.setPriorite(nouvellePriorite);
     }
 
     /** Attribue ou modifie l'échéance d'une tâche (US-07, US-08). */
@@ -98,12 +99,12 @@ public class GestionnaireTaches {
         if (tache == null) {
             throw new IllegalArgumentException("Identifiant de tâche inconnu : " + id);
         }
-
+    
         // Définit la nouvelle échéance
         tache.setEcheance(echeance);
         System.out.println("L'échéance de la tâche avec l'identifiant " + id + " a été mise à jour à " + echeance + ".");
     }
-
+    
 
     /** Recherche une tâche par son identifiant ; lève une exception si elle n'existe pas. */
     private Tache trouverTache(int id) {
