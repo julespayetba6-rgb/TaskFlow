@@ -84,7 +84,8 @@ public class GestionnaireTaches {
 
     public void changerPriorite(int id, Priorite nouvellePriorite) {
 
-        throw new UnsupportedOperationException("Pas encore disponible (US-06).");
+        Tache tache = trouverTache(id);
+        tache.setPriorite(nouvellePriorite);
     }
 
     /** Attribue ou modifie l'échéance d'une tâche (US-07, US-08). */
