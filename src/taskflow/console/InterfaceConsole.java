@@ -3,6 +3,9 @@ package taskflow.console;
 import taskflow.modele.Priorite;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
+import java.io.IOException;
+
+import taskflow.modele.Statut;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -82,13 +85,44 @@ public class InterfaceConsole {
     }
 
     private void afficherTaches() {
-        // TODO US-04 : afficher gestionnaire.getTaches() de façon lisible
-        pasEncoreDisponible("US-04");
+    var taches = gestionnaire.getTaches();
+
+    if (taches.isEmpty()) {
+        System.out.println("Aucune tâche pour le moment.");
+        return;
     }
 
+    System.out.println();
+    System.out.println("----- Vos tâches -----");
+    for (var t : taches) {
+        String statut = (t.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
+        String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
+        System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
+                statut, t.getId(), t.getTitre(), t.getPriorite().getLibelle(), echeance);
+    }
+}
+
     private void marquerTerminee() {
-        // TODO US-05 : lire l'identifiant, puis appeler gestionnaire.marquerTerminee(id)
-        pasEncoreDisponible("US-05");
+    
+        if (gestionnaire.getTaches().isEmpty()) {
+            System.out.println("Aucune tâche à marquer comme terminée.");
+            return;
+        }
+        System.out.print("Identifiant de la tâche terminée [A = annuler] : ");
+        String saisie = scanner.nextLine().trim();
+
+        if (saisie.equalsIgnoreCase("A")) {
+            System.out.println("Opération annulée.");
+            return;
+        }
+        try {
+            int id = Integer.parseInt(saisie);
+            gestionnaire.marquerTerminee(id);
+            System.out.println("La tâche #" + id + " est maintenant terminée.");
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+    
     }
 
     private void modifierPriorite() {
@@ -97,14 +131,59 @@ public class InterfaceConsole {
     }
 
     private void gererEcheance() {
-        // TODO US-07, US-08, US-09 : attribuer, modifier ou retirer l'échéance
-        pasEncoreDisponible("US-07");
+        System.out.println("----- Gestion des Échéances -----");
+        System.out.println("Choisissez une action :");
+        System.out.println("1. Définir une échéance pour une nouvelle tâche.");
+        System.out.println("2. Changer l'échéance d'une tâche existante.");
+
+        try {
+            System.out.print("Votre choix : ");
+            int action = Integer.parseInt(scanner.nextLine().trim());
+
+            // Vérification de l'action choisie
+            if (action != 1 && action != 2) {
+                System.out.println("Action invalide. Veuillez choisir 1 ou 2.");
+                return;
+            }
+
+            System.out.print("Identifiant de la tâche : ");
+            int id = Integer.parseInt(scanner.nextLine().trim());
+
+            System.out.print("Échéance (AAAA-MM-JJ) : ");
+            LocalDate echeance = LocalDate.parse(scanner.nextLine().trim());
+
+            // Appel approprié dans le Gestionnaire
+            if (action == 1) {
+                gestionnaire.definirEcheance(id, echeance);
+                System.out.println("Échéance enregistrée.");
+            } else if (action == 2) {
+                gestionnaire.definirEcheance(id, echeance);
+                System.out.println("Échéance mise à jour.");
+            }
+
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : l'identifiant et l'action doivent être des nombres entiers.");
+        } catch (DateTimeParseException e) {
+            System.out.println("Erreur : la date doit être au format AAAA-MM-JJ.");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
     }
 
+
     private void sauvegarder() {
-        // TODO US-10, US-11 : appeler gestionnaire.sauvegarder() et gérer l'échec
-        pasEncoreDisponible("US-10");
+        try {
+            gestionnaire.sauvegarder();
+            // Affiché seulement si la sauvegarde n'a pas échoué.
+            int nombre = gestionnaire.getTaches().size();
+            System.out.println("Sauvegarde réussie : " + nombre
+                    + (nombre > 1 ? " tâches enregistrées." : " tâche enregistrée."));
+        } catch (IOException e) {
+            System.out.println("Erreur : impossible d'écrire dans le fichier de données.");
+            System.out.println("Les modifications n'ont pas été sauvegardées.");
+        }
     }
+
 
     private void pasEncoreDisponible(String recit) {
         System.out.println("Cette fonctionnalité n'est pas encore disponible (" + recit + ").");
