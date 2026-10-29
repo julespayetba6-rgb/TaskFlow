@@ -48,6 +48,8 @@ public class TestChargement {
         verifierCorrompu(dossier, "statut inconnu", "1;BASSE;;EN_COURS;Titre\n");
         verifierCorrompu(dossier, "date invalide", "1;BASSE;2026-13-45;A_FAIRE;Titre\n");
         verifierCorrompu(dossier, "id non numérique", "abc;BASSE;;A_FAIRE;Titre\n");
+        verifierCorrompu(dossier, "id négatif", "-1;BASSE;;A_FAIRE;Titre\n");
+        verifierCorrompu(dossier, "id égal à 0", "0;BASSE;;A_FAIRE;Titre\n");
         verifierCorrompu(dossier, "id en double", "1;BASSE;;A_FAIRE;A\n1;BASSE;;A_FAIRE;B\n");
         verifierCorrompu(dossier, "titre vide", "1;BASSE;;A_FAIRE;\n");
 
