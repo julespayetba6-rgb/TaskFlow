@@ -12,6 +12,9 @@ import java.nio.file.Files;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Sauvegarde les tâches dans un fichier texte local.
@@ -41,29 +44,81 @@ public class FichierTaches implements DepotTaches {
             return taches;
         }
 
-        // US-13 : on reconstruit chaque tâche
+        // US-15 : on ne fait que lire, le fichier n'est jamais modifié ici
+        List<String> lignes;
         try {
-            for (String ligne : Files.readAllLines(chemin, StandardCharsets.UTF_8)) {
-                if (!ligne.isBlank()) {
-                    taches.add(lireLigne(ligne));
-                }
+            lignes = Files.readAllLines(chemin, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new FichierCorrompuException("le fichier " + chemin + " est illisible.", e);
+        }
+
+        // US-13 : on reconstruit chaque tâche
+        Set<Integer> idsVus = new HashSet<>();
+        for (int i = 0; i < lignes.size(); i++) {
+            String ligne = lignes.get(i);
+            if (ligne.isBlank()) {
+                continue;
             }
-        } catch (IOException | RuntimeException e) {
-            // TODO US-15 : message plus précis selon le problème
-            throw new FichierCorrompuException("le fichier " + chemin + " ne peut pas être lu.", e);
+            Tache tache = lireLigne(ligne, i + 1);
+            if (!idsVus.add(tache.getId())) {
+                throw erreur(i + 1, "l'identifiant " + tache.getId() + " est en double");
+            }
+            taches.add(tache);
         }
         return taches;
     }
 
-    /** Transforme une ligne du fichier en tâche. */
-    private Tache lireLigne(String ligne) {
+    /** Transforme une ligne du fichier en tâche, ou déclenche l'alarme si elle est mal formée. */
+    private Tache lireLigne(String ligne, int numero) throws FichierCorrompuException {
         String[] champs = ligne.split(SEPARATEUR, NB_CHAMPS);
-        int id = Integer.parseInt(champs[0].trim());
-        Priorite priorite = Priorite.valueOf(champs[1].trim());
-        LocalDate echeance = champs[2].isBlank() ? null : LocalDate.parse(champs[2].trim()); // vide = pas d'échéance
-        Statut statut = Statut.valueOf(champs[3].trim());
+        if (champs.length < NB_CHAMPS) {
+            throw erreur(numero, "ligne incomplète (" + NB_CHAMPS + " champs attendus)");
+        }
+
+        int id;
+        try {
+            id = Integer.parseInt(champs[0].trim());
+        } catch (NumberFormatException e) {
+            throw erreur(numero, "identifiant non numérique « " + champs[0] + " »");
+        }
+        if (id <= 0) {
+            throw erreur(numero, "identifiant non positif « " + champs[0] + " »");
+        }
+
+        Priorite priorite;
+        try {
+            priorite = Priorite.valueOf(champs[1].trim());
+        } catch (IllegalArgumentException e) {
+            throw erreur(numero, "priorité inconnue « " + champs[1] + " »");
+        }
+
+        LocalDate echeance = null; // vide = pas d'échéance
+        if (!champs[2].isBlank()) {
+            try {
+                echeance = LocalDate.parse(champs[2].trim());
+            } catch (DateTimeParseException e) {
+                throw erreur(numero, "date invalide « " + champs[2] + " »");
+            }
+        }
+
+        Statut statut;
+        try {
+            statut = Statut.valueOf(champs[3].trim());
+        } catch (IllegalArgumentException e) {
+            throw erreur(numero, "statut inconnu « " + champs[3] + " »");
+        }
+
         String titre = champs[4];
+        if (titre.isBlank()) {
+            throw erreur(numero, "titre vide");
+        }
+
         return new Tache(id, titre, priorite, echeance, statut);
+    }
+
+    private FichierCorrompuException erreur(int numero, String probleme) {
+        return new FichierCorrompuException(
+                "le fichier " + chemin + " est mal formé (ligne " + numero + " : " + probleme + ").");
     }
 
     @Override
