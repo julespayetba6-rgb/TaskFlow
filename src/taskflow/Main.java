@@ -22,7 +22,7 @@ public class Main {
             gestionnaire.charger();
         } catch (FichierCorrompuException e) {
             System.out.println("Impossible de démarrer TaskFlow : " + e.getMessage());
-            return;
+            System.exit(1); // US-15 : on s'arrête avec un code d'erreur, sans lancer le menu
         }
 
         new InterfaceConsole(gestionnaire).demarrer();
