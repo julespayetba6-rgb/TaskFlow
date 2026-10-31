@@ -44,7 +44,47 @@ src/taskflow/
 ```
 
 ## Fonctionnalités
-*(à compléter au fil des récits)*
+| Option du menu | Fonctionnalité | Récit |
+|---|---|---|
+| 1 | Ajouter une tâche : titre obligatoire, priorité (Normale par défaut) et échéance facultatives, `A` pour annuler | US-01, US-02 |
+| 2 | Afficher les tâches : statut `[ ]` / `[x]`, priorité, échéance (ou « aucune »), message si la liste est vide | US-04 |
+| 3 | Marquer une tâche comme terminée | US-05 |
+| 4 | Modifier la priorité d'une tâche | US-06 |
+| 5 | Gérer l'échéance : attribuer, modifier ou retirer | US-07, US-08, US-09 |
+| 6 | Sauvegarder, avec un message clair si l'écriture échoue | US-10, US-11 |
+| 0 | Quitter avec un message d'au revoir ; un choix invalide affiche un message | US-03 |
+
+Au démarrage, les tâches sont rechargées depuis le fichier (US-13). Si le fichier est absent, la liste est vide (US-14). Les nouveaux identifiants suivent le plus grand identifiant chargé (US-12). Si le fichier est mal formé, le programme indique la ligne et le problème, puis s'arrête sans modifier le fichier (US-15).
+
+## Exemple d'utilisation
+
+```
+Votre choix : 1
+Titre de la tâche : Rapport
+Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : E
+Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : 2026-11-30
+Tâche ajoutée avec l'identifiant 1.
+
+Votre choix : 3
+Identifiant de la tâche terminée [A = annuler] : 1
+La tâche #1 est maintenant terminée.
+
+Votre choix : 2
+----- Vos tâches -----
+[x] #1 Rapport | priorité : Élevée | échéance : 2026-11-30
+
+Votre choix : 6
+Sauvegarde réussie : 1 tâches enregistrées.
+
+Votre choix : 0
+Au revoir ! Fermeture de TaskFlow.
+```
+
+## Sauvegarde et rechargement
+
+- La sauvegarde se fait avec l'option **6**. Si l'écriture échoue (dossier protégé, fichier en lecture seule…), le programme affiche « Erreur : impossible d'écrire dans le fichier de données… » et jamais « Sauvegarde réussie ». Les tâches restent en mémoire et le menu reste utilisable.
+- Au démarrage suivant, toutes les tâches sont relues : identifiants, titres, priorités, statuts et échéances (y compris les échéances absentes).
+- Un fichier mal formé arrête le démarrage avec un message précis (par exemple « ligne 4 : priorité inconnue « URGENT » ») et le code de sortie 1, sans modifier le fichier.
 
 ## Format du fichier de données
 - Emplacement par défaut : `data/taches.txt` (un autre chemin peut être passé en argument).
@@ -55,4 +95,14 @@ src/taskflow/
 - La sauvegarde écrit d'abord dans un fichier temporaire, puis le renomme, pour ne pas perdre l'ancienne sauvegarde en cas d'échec.
 
 ## Limites et anomalies connues
-*(à compléter)*
+Anomalies observées pendant les vérifications et non corrigées dans cette version (détails dans [docs/verification.md](docs/verification.md)) :
+
+- **Tâche déjà terminée** : marquer une seconde fois la même tâche affiche encore « La tâche #1 est maintenant terminée. » au lieu de signaler qu'elle l'était déjà (aucune donnée n'est modifiée).
+- **Titre vide** : le titre est refusé, mais seulement après la saisie de la priorité et de l'échéance.
+- **Date impossible** (ex. `2026-02-30`) : elle est bien refusée, mais le message parle du format (« la date doit être au format AAAA-MM-JJ ») au lieu de dire que la date n'existe pas.
+- **Sous-menu Échéance** : les choix 1 (définir) et 2 (modifier) font la même opération ; retirer l'échéance d'une tâche qui n'en a pas affiche quand même une confirmation ; le libellé « pour une nouvelle tâche » vise en fait une tâche existante sans échéance.
+
+Limites :
+
+- On ne peut ni supprimer une tâche ni modifier son titre (hors du périmètre demandé).
+- Les tests automatiques se limitent au chargement du fichier (`test/taskflow/persistance/TestChargement.java`) ; les tests JUnit sont prévus pour la suite du cours.
