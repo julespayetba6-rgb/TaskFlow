@@ -35,4 +35,6 @@ replay_pid*
 
 # Fichiers compilés et données locales
 out/
-data/
+data_ancien/
+
+verification/tmp/
