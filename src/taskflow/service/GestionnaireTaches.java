@@ -107,9 +107,9 @@ public class GestionnaireTaches {
 
     /** Recherche une tâche par son identifiant ; lève une exception si elle n'existe pas. */
     private Tache trouverTache(int id) {
-        for (Tache t : taches) {
-            if (t.getId() == id) {
-                return t;
+        for (Tache tache : taches) {
+            if (tache.getId() == id) {
+                return tache;
             }
         }
         throw new IllegalArgumentException("Aucune tâche ne porte l'identifiant " + id + ".");
