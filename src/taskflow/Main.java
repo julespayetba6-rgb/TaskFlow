@@ -9,7 +9,8 @@ import java.nio.file.Path;
  * Point d'entrée de TaskFlow : assemble les couches et lance le menu.
  * Utilisation : java -cp out taskflow.Main [chemin du fichier de données]
  */
-public class Main {
+public class
+        Main {
 
     public static void main(String[] args) {
         Path fichier = args.length > 0 ? Path.of(args[0]) : Path.of("data", "taches.txt");

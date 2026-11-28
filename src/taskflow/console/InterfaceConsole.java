@@ -102,8 +102,7 @@ public class InterfaceConsole {
         }
     }
 
-    // ===== R2 (commit 1) : extraire la lecture de l'identifiant uniquement pour marquerTerminee =====
-
+    // === R2 commit 1 côté marquerTerminee (conservé) ===
     private void marquerTerminee() {
 
         if (gestionnaire.getTaches().isEmpty()) {
@@ -135,29 +134,39 @@ public class InterfaceConsole {
         }
     }
 
+    // === R2 commit 2 : extraction côté modifierPriorite ===
+    private Integer lireIdentifiantModifierPriorite() {
+        System.out.print("Identifiant de la tâche [A = annuler] : ");
+        String saisie = scanner.nextLine().trim();
+
+        if (saisie.equalsIgnoreCase("A")) {
+            System.out.println("Opération annulée.");
+            return null;
+        }
+
+        try {
+            return Integer.parseInt(saisie);
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+            return null;
+        }
+    }
+
     private void modifierPriorite() {
         if (gestionnaire.getTaches().isEmpty()) {
             System.out.println("Aucune tâche à modifier.");
             return;
         }
 
-        System.out.print("Identifiant de la tâche [A = annuler] : ");
-        String saisie = scanner.nextLine().trim();
-
-        if (saisie.equalsIgnoreCase("A")) {
-            System.out.println("Opération annulée.");
-            return;
-        }
+        Integer id = lireIdentifiantModifierPriorite();
+        if (id == null) return;
 
         try {
-            int id = Integer.parseInt(saisie);
             Priorite priorite = lirePriorite();
 
             gestionnaire.changerPriorite(id, priorite);
             System.out.println("La priorité de la tâche #" + id + " est maintenant : "
                     + priorite.getLibelle() + ".");
-        } catch (NumberFormatException e) {
-            System.out.println("Erreur : l'identifiant doit être un nombre entier.");
         } catch (AnnulationSaisie e) {
             System.out.println("Opération annulée.");
         }
