@@ -77,12 +77,7 @@ public class FichierTaches implements DepotTaches {
 
         int id = lireIdentifiant(numero, champs);
 
-        Priorite priorite;
-        try {
-            priorite = Priorite.valueOf(champs[1].trim());
-        } catch (IllegalArgumentException e) {
-            throw erreur(numero, "priorité inconnue « " + champs[1] + " »");
-        }
+        Priorite priorite = lirePriorite(numero, champs);
 
         LocalDate echeance = null; // vide = pas d'échéance
         if (!champs[2].isBlank()) {
@@ -106,6 +101,16 @@ public class FichierTaches implements DepotTaches {
         }
 
         return new Tache(id, titre, priorite, echeance, statut);
+    }
+
+    private Priorite lirePriorite(int numero, String[] champs) throws FichierCorrompuException {
+        Priorite priorite;
+        try {
+            priorite = Priorite.valueOf(champs[1].trim());
+        } catch (IllegalArgumentException e) {
+            throw erreur(numero, "priorité inconnue « " + champs[1] + " »");
+        }
+        return priorite;
     }
 
     private int lireIdentifiant(int numero, String[] champs) throws FichierCorrompuException {
