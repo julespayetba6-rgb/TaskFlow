@@ -1,0 +1,1 @@
+Impossible de démarrer TaskFlow : le fichier verification\tmp\taches.txt est mal formé (ligne 2 : priorité inconnue « URGENT »).
