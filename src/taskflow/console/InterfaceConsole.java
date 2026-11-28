@@ -217,9 +217,6 @@ public class InterfaceConsole {
             System.out.println("Les modifications n'ont pas été sauvegardées.");
         }
     }
-    private void pasEncoreDisponible(String recit) {
-        System.out.println("Cette fonctionnalité n'est pas encore disponible (" + recit + ").");
-    }
 
     
     // ----- Outils de saisie (US-02) -----
