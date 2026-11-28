@@ -75,15 +75,7 @@ public class FichierTaches implements DepotTaches {
             throw erreur(numero, "ligne incomplète (" + NB_CHAMPS + " champs attendus)");
         }
 
-        int id;
-        try {
-            id = Integer.parseInt(champs[0].trim());
-        } catch (NumberFormatException e) {
-            throw erreur(numero, "identifiant non numérique « " + champs[0] + " »");
-        }
-        if (id <= 0) {
-            throw erreur(numero, "identifiant non positif « " + champs[0] + " »");
-        }
+        int id = lireIdentifiant(numero, champs);
 
         Priorite priorite;
         try {
@@ -114,6 +106,19 @@ public class FichierTaches implements DepotTaches {
         }
 
         return new Tache(id, titre, priorite, echeance, statut);
+    }
+
+    private int lireIdentifiant(int numero, String[] champs) throws FichierCorrompuException {
+        int id;
+        try {
+            id = Integer.parseInt(champs[0].trim());
+        } catch (NumberFormatException e) {
+            throw erreur(numero, "identifiant non numérique « " + champs[0] + " »");
+        }
+        if (id <= 0) {
+            throw erreur(numero, "identifiant non positif « " + champs[0] + " »");
+        }
+        return id;
     }
 
     private FichierCorrompuException erreur(int numero, String probleme) {
