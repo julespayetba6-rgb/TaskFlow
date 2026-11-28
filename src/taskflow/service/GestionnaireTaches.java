@@ -96,11 +96,8 @@ public class GestionnaireTaches {
 
         // Recherche de la tâche par son identifiant
         Tache tache = trouverTache(id);
-        if (tache == null) {
-            throw new IllegalArgumentException("Identifiant de tâche inconnu : " + id);
-        }
-    
-        // Définit la nouvelle échéance
+
+         // Définit la nouvelle échéance
         tache.setEcheance(echeance);
     }
     
@@ -118,9 +115,6 @@ public class GestionnaireTaches {
     /** Retire l'échéance d'une tâche (US-09). */
     public void retirerEcheance(int id) {
         Tache tache = trouverTache(id);
-        if (tache == null) {
-            throw new IllegalArgumentException("Identifiant de tâche inconnu : " + id);
-        }
 
         tache.setEcheance(null);  // Suppression de l'échéance
 
