@@ -83,12 +83,17 @@ public class FichierTaches implements DepotTaches {
 
         Statut statut = lireStatut(numero, champs);
 
+        String titre = lireTitre(numero, champs);
+
+        return new Tache(id, titre, priorite, echeance, statut);
+    }
+
+    private String lireTitre(int numero, String[] champs) throws FichierCorrompuException {
         String titre = champs[4];
         if (titre.isBlank()) {
             throw erreur(numero, "titre vide");
         }
-
-        return new Tache(id, titre, priorite, echeance, statut);
+        return titre;
     }
 
     private Statut lireStatut(int numero, String[] champs) throws FichierCorrompuException {
