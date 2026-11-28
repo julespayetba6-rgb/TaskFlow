@@ -81,12 +81,7 @@ public class FichierTaches implements DepotTaches {
 
         LocalDate echeance = lireEcheance(numero, champs);
 
-        Statut statut;
-        try {
-            statut = Statut.valueOf(champs[3].trim());
-        } catch (IllegalArgumentException e) {
-            throw erreur(numero, "statut inconnu « " + champs[3] + " »");
-        }
+        Statut statut = lireStatut(numero, champs);
 
         String titre = champs[4];
         if (titre.isBlank()) {
@@ -94,6 +89,16 @@ public class FichierTaches implements DepotTaches {
         }
 
         return new Tache(id, titre, priorite, echeance, statut);
+    }
+
+    private Statut lireStatut(int numero, String[] champs) throws FichierCorrompuException {
+        Statut statut;
+        try {
+            statut = Statut.valueOf(champs[3].trim());
+        } catch (IllegalArgumentException e) {
+            throw erreur(numero, "statut inconnu « " + champs[3] + " »");
+        }
+        return statut;
     }
 
     private LocalDate lireEcheance(int numero, String[] champs) throws FichierCorrompuException {
