@@ -79,14 +79,7 @@ public class FichierTaches implements DepotTaches {
 
         Priorite priorite = lirePriorite(numero, champs);
 
-        LocalDate echeance = null; // vide = pas d'échéance
-        if (!champs[2].isBlank()) {
-            try {
-                echeance = LocalDate.parse(champs[2].trim());
-            } catch (DateTimeParseException e) {
-                throw erreur(numero, "date invalide « " + champs[2] + " »");
-            }
-        }
+        LocalDate echeance = lireEcheance(numero, champs);
 
         Statut statut;
         try {
@@ -101,6 +94,18 @@ public class FichierTaches implements DepotTaches {
         }
 
         return new Tache(id, titre, priorite, echeance, statut);
+    }
+
+    private LocalDate lireEcheance(int numero, String[] champs) throws FichierCorrompuException {
+        LocalDate echeance = null; // vide = pas d'échéance
+        if (!champs[2].isBlank()) {
+            try {
+                echeance = LocalDate.parse(champs[2].trim());
+            } catch (DateTimeParseException e) {
+                throw erreur(numero, "date invalide « " + champs[2] + " »");
+            }
+        }
+        return echeance;
     }
 
     private Priorite lirePriorite(int numero, String[] champs) throws FichierCorrompuException {
