@@ -149,12 +149,12 @@ public class FichierTaches implements DepotTaches {
     @Override
     public void sauvegarder(List<Tache> taches) throws IOException {
         List<String> lignes = new ArrayList<>();
-        for (Tache t : taches) {
-            lignes.add(t.getId() + SEPARATEUR
-                    + t.getPriorite().name() + SEPARATEUR
-                    + (t.aUneEcheance() ? t.getEcheance().toString() : "") + SEPARATEUR
-                    + t.getStatut().name() + SEPARATEUR
-                    + t.getTitre());
+        for (Tache tache : taches) {
+            lignes.add(tache.getId() + SEPARATEUR
+                    + tache.getPriorite().name() + SEPARATEUR
+                    + (tache.aUneEcheance() ? tache.getEcheance().toString() : "") + SEPARATEUR
+                    + tache.getStatut().name() + SEPARATEUR
+                    + tache.getTitre());
         }
 
         Path dossier = chemin.toAbsolutePath().getParent();
