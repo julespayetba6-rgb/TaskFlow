@@ -17,7 +17,7 @@ compiler() {
     javac -encoding UTF-8 -d out $(find src -name '*.java')
 }
 lancer() {
-    java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp out taskflow.Main "$@"
+    java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp out taskflow.Main "$@"
 }
 
 # --- Fichier de données de départ pour chaque scénario (vide = fichier absent) ---
