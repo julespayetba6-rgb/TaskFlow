@@ -75,6 +75,60 @@ public class FichierTaches implements DepotTaches {
             throw erreur(numero, "ligne incomplète (" + NB_CHAMPS + " champs attendus)");
         }
 
+        int id = lireIdentifiant(numero, champs);
+
+        Priorite priorite = lirePriorite(numero, champs);
+
+        LocalDate echeance = lireEcheance(numero, champs);
+
+        Statut statut = lireStatut(numero, champs);
+
+        String titre = lireTitre(numero, champs);
+
+        return new Tache(id, titre, priorite, echeance, statut);
+    }
+
+    private String lireTitre(int numero, String[] champs) throws FichierCorrompuException {
+        String titre = champs[4];
+        if (titre.isBlank()) {
+            throw erreur(numero, "titre vide");
+        }
+        return titre;
+    }
+
+    private Statut lireStatut(int numero, String[] champs) throws FichierCorrompuException {
+        Statut statut;
+        try {
+            statut = Statut.valueOf(champs[3].trim());
+        } catch (IllegalArgumentException e) {
+            throw erreur(numero, "statut inconnu « " + champs[3] + " »");
+        }
+        return statut;
+    }
+
+    private LocalDate lireEcheance(int numero, String[] champs) throws FichierCorrompuException {
+        LocalDate echeance = null; // vide = pas d'échéance
+        if (!champs[2].isBlank()) {
+            try {
+                echeance = LocalDate.parse(champs[2].trim());
+            } catch (DateTimeParseException e) {
+                throw erreur(numero, "date invalide « " + champs[2] + " »");
+            }
+        }
+        return echeance;
+    }
+
+    private Priorite lirePriorite(int numero, String[] champs) throws FichierCorrompuException {
+        Priorite priorite;
+        try {
+            priorite = Priorite.valueOf(champs[1].trim());
+        } catch (IllegalArgumentException e) {
+            throw erreur(numero, "priorité inconnue « " + champs[1] + " »");
+        }
+        return priorite;
+    }
+
+    private int lireIdentifiant(int numero, String[] champs) throws FichierCorrompuException {
         int id;
         try {
             id = Integer.parseInt(champs[0].trim());
@@ -84,36 +138,7 @@ public class FichierTaches implements DepotTaches {
         if (id <= 0) {
             throw erreur(numero, "identifiant non positif « " + champs[0] + " »");
         }
-
-        Priorite priorite;
-        try {
-            priorite = Priorite.valueOf(champs[1].trim());
-        } catch (IllegalArgumentException e) {
-            throw erreur(numero, "priorité inconnue « " + champs[1] + " »");
-        }
-
-        LocalDate echeance = null; // vide = pas d'échéance
-        if (!champs[2].isBlank()) {
-            try {
-                echeance = LocalDate.parse(champs[2].trim());
-            } catch (DateTimeParseException e) {
-                throw erreur(numero, "date invalide « " + champs[2] + " »");
-            }
-        }
-
-        Statut statut;
-        try {
-            statut = Statut.valueOf(champs[3].trim());
-        } catch (IllegalArgumentException e) {
-            throw erreur(numero, "statut inconnu « " + champs[3] + " »");
-        }
-
-        String titre = champs[4];
-        if (titre.isBlank()) {
-            throw erreur(numero, "titre vide");
-        }
-
-        return new Tache(id, titre, priorite, echeance, statut);
+        return id;
     }
 
     private FichierCorrompuException erreur(int numero, String probleme) {
@@ -124,12 +149,12 @@ public class FichierTaches implements DepotTaches {
     @Override
     public void sauvegarder(List<Tache> taches) throws IOException {
         List<String> lignes = new ArrayList<>();
-        for (Tache t : taches) {
-            lignes.add(t.getId() + SEPARATEUR
-                    + t.getPriorite().name() + SEPARATEUR
-                    + (t.aUneEcheance() ? t.getEcheance().toString() : "") + SEPARATEUR
-                    + t.getStatut().name() + SEPARATEUR
-                    + t.getTitre());
+        for (Tache tache : taches) {
+            lignes.add(tache.getId() + SEPARATEUR
+                    + tache.getPriorite().name() + SEPARATEUR
+                    + (tache.aUneEcheance() ? tache.getEcheance().toString() : "") + SEPARATEUR
+                    + tache.getStatut().name() + SEPARATEUR
+                    + tache.getTitre());
         }
 
         Path dossier = chemin.toAbsolutePath().getParent();

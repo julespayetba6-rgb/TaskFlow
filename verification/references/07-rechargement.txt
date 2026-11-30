@@ -1,0 +1,47 @@
+
+===== TaskFlow =====
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+0. Quitter
+Votre choix : 
+----- Vos tâches -----
+[ ] #1 Rapport | priorité : Élevée | échéance : 2026-11-30
+[x] #2 Courses | priorité : Basse | échéance : aucune
+
+===== TaskFlow =====
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+0. Quitter
+Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : Tâche ajoutée avec l'identifiant 3.
+
+===== TaskFlow =====
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+0. Quitter
+Votre choix : 
+----- Vos tâches -----
+[ ] #1 Rapport | priorité : Élevée | échéance : 2026-11-30
+[x] #2 Courses | priorité : Basse | échéance : aucune
+[ ] #3 Sport | priorité : Normale | échéance : aucune
+
+===== TaskFlow =====
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+0. Quitter
+Votre choix : Au revoir ! Fermeture de TaskFlow.
