@@ -22,6 +22,8 @@ public class InterfaceConsole {
     private static final int ACTION_DEFINIR = 1;
     private static final int ACTION_MODIFIER = 2;
     private static final int ACTION_RETIRER = 3;
+    // Saisie qui annule l'opération en cours
+    private static final String ANNULER = "A";
 
     private final GestionnaireTaches gestionnaire;
     private final Scanner scanner = new Scanner(System.in);
@@ -114,7 +116,7 @@ public class InterfaceConsole {
         System.out.print("Identifiant de la tâche terminée [A = annuler] : ");
         String saisie = scanner.nextLine().trim();
 
-        if (saisie.equalsIgnoreCase("A")) {
+        if (saisie.equalsIgnoreCase(ANNULER)) {
             System.out.println("Opération annulée.");
             return;
         }
@@ -137,7 +139,7 @@ public class InterfaceConsole {
     System.out.print("Identifiant de la tâche [A = annuler] : ");
     String saisie = scanner.nextLine().trim();
 
-    if (saisie.equalsIgnoreCase("A")) {
+        if (saisie.equalsIgnoreCase(ANNULER)) {
         System.out.println("Opération annulée.");
         return;
     }
@@ -247,7 +249,7 @@ public class InterfaceConsole {
                 case "E" -> {
                     return Priorite.ELEVEE;
                 }
-                case "A" -> throw new AnnulationSaisie();
+                case ANNULER -> throw new AnnulationSaisie();
                 default -> System.out.println("Priorité inconnue : tapez B, N, E ou A.");
             }
         }
@@ -264,7 +266,7 @@ public class InterfaceConsole {
             if (saisie.isEmpty()) {
                 return null;
             }
-            if (saisie.equalsIgnoreCase("A")) {
+            if (saisie.equalsIgnoreCase(ANNULER)) {
                 throw new AnnulationSaisie();
             }
             try {
