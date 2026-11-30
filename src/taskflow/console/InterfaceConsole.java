@@ -34,16 +34,18 @@ public class InterfaceConsole {
             afficherMenu();
             String choix = scanner.nextLine().trim();
             try {
-                switch (choix) {
-                    case "1" -> ajouterTache();
-                    case "2" -> afficherTaches();
-                    case "3" -> marquerTerminee();
-                    case "4" -> modifierPriorite();
-                    case "5" -> gererEcheance();
-                    case "6" -> sauvegarder();
-                    case "0" -> continuer = false;
-                    default -> {
-                        System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
+                OptionMenu option = OptionMenu.depuisCode(choix);
+                if (option == null) {
+                    System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
+                } else {
+                    switch (option) {
+                        case AJOUTER -> ajouterTache();
+                        case AFFICHER -> afficherTaches();
+                        case MARQUER_TERMINEE -> marquerTerminee();
+                        case MODIFIER_PRIORITE -> modifierPriorite();
+                        case GERER_ECHEANCE -> gererEcheance();
+                        case SAUVEGARDER -> sauvegarder();
+                        case QUITTER -> continuer = false;
                     }
                 }
             } catch (IllegalArgumentException | UnsupportedOperationException e) {
