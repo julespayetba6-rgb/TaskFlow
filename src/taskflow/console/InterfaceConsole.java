@@ -57,13 +57,9 @@ public class InterfaceConsole {
     private void afficherMenu() {
         System.out.println();
         System.out.println("===== TaskFlow =====");
-        System.out.println("1. Ajouter une tâche");
-        System.out.println("2. Afficher les tâches");
-        System.out.println("3. Marquer une tâche comme terminée");
-        System.out.println("4. Modifier la priorité d'une tâche");
-        System.out.println("5. Gérer l'échéance d'une tâche");
-        System.out.println("6. Sauvegarder");
-        System.out.println("0. Quitter");
+        for (OptionMenu option : OptionMenu.values()) {
+            System.out.println(option.getCode() + ". " + option.getLibelle());
+        }
         System.out.print("Votre choix : ");
     }
 
