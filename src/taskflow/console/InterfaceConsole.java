@@ -86,7 +86,6 @@ public class InterfaceConsole {
 
     private void afficherTaches() {
         var taches = gestionnaire.getTaches();
-
         if (taches.isEmpty()) {
             System.out.println("Aucune tâche pour le moment.");
             return;
@@ -94,12 +93,13 @@ public class InterfaceConsole {
 
         System.out.println();
         System.out.println("----- Vos tâches -----");
-        for (var t : taches) {
-            String statut = (t.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
-            String echeance = t.getEcheance() != null ? t.getEcheance().toString() : "aucune";
+        for (var tache : taches) {
+            String statut = (tache.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
+            String echeance = tache.getEcheance() != null ? tache.getEcheance().toString() : "aucune";
             System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
-                    statut, t.getId(), t.getTitre(), t.getPriorite().getLibelle(), echeance);
-        }
+                    statut, tache.getId(), tache.getTitre(), tache.getPriorite().getLibelle(), echeance);
+
+    }
     }
 
     private void marquerTerminee() {
