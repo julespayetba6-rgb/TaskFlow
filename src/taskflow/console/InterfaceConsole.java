@@ -102,7 +102,6 @@ public class InterfaceConsole {
         }
     }
 
-    // === R2 commit 1 côté marquerTerminee (conservé) ===
     private void marquerTerminee() {
 
         if (gestionnaire.getTaches().isEmpty()) {
@@ -134,7 +133,6 @@ public class InterfaceConsole {
         }
     }
 
-    // === R2 commit 2 : extraction côté modifierPriorite ===
     private Integer lireIdentifiantModifierPriorite() {
         System.out.print("Identifiant de la tâche [A = annuler] : ");
         String saisie = scanner.nextLine().trim();
