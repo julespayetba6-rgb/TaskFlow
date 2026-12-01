@@ -174,7 +174,7 @@ public class InterfaceConsole {
         System.out.println("----- Gestion des Échéances -----");
         System.out.println("Choisissez une action :");
         System.out.println("1. Définir une échéance pour une nouvelle tâche.");
-        System.out.println("2. Modifier l'échéance d'une tâche existante."); // Option modifiée
+        System.out.println("2. Modifier l'échéance d'une tâche existante.");
         System.out.println("3. Retirer l'échéance d'une tâche existante.");
 
         try {
@@ -200,8 +200,8 @@ public class InterfaceConsole {
                     gestionnaire.definirEcheance(id, echeance);
                     System.out.println("Échéance enregistrée.");
                 } else if (action == 2) {
-                    gestionnaire.definirEcheance(id, echeance);  // Utilisation de la même méthode
-                    System.out.println("Échéance modifiée."); // Message de confirmation
+                    gestionnaire.definirEcheance(id, echeance);
+                    System.out.println("Échéance modifiée.");
                 }
             } else if (action == 3) {
                 // Retirer l'échéance
@@ -229,10 +229,6 @@ public class InterfaceConsole {
             System.out.println("Erreur : impossible d'écrire dans le fichier de données.");
             System.out.println("Les modifications n'ont pas été sauvegardées.");
         }
-    }
-
-    private void pasEncoreDisponible(String recit) {
-        System.out.println("Cette fonctionnalité n'est pas encore disponible (" + recit + ").");
     }
 
     // ----- Outils de saisie (US-02) -----
