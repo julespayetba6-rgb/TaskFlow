@@ -85,73 +85,90 @@ public class InterfaceConsole {
     }
 
     private void afficherTaches() {
-    var taches = gestionnaire.getTaches();
+        var taches = gestionnaire.getTaches();
+        if (taches.isEmpty()) {
+            System.out.println("Aucune tâche pour le moment.");
+            return;
+        }
 
-    if (taches.isEmpty()) {
-        System.out.println("Aucune tâche pour le moment.");
-        return;
-    }
+        System.out.println();
+        System.out.println("----- Vos tâches -----");
+        for (var tache : taches) {
+            String statut = (tache.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
+            String echeance = tache.getEcheance() != null ? tache.getEcheance().toString() : "aucune";
+            System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
+                    statut, tache.getId(), tache.getTitre(), tache.getPriorite().getLibelle(), echeance);
 
-    System.out.println();
-    System.out.println("----- Vos tâches -----");
-    for (var tache : taches) {
-        String statut = (tache.getStatut() == Statut.TERMINEE) ? "[x]" : "[ ]";
-        String echeance = tache.getEcheance() != null ? tache.getEcheance().toString() : "aucune";
-        System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
-                statut, tache.getId(), tache.getTitre(), tache.getPriorite().getLibelle(), echeance);
     }
-}
+    }
 
     private void marquerTerminee() {
-    
+
         if (gestionnaire.getTaches().isEmpty()) {
             System.out.println("Aucune tâche à marquer comme terminée.");
             return;
         }
+
+        Integer id = lireIdentifiantMarquerTerminee();
+        if (id == null) return;
+
+        gestionnaire.marquerTerminee(id);
+        System.out.println("La tâche #" + id + " est maintenant terminée.");
+    }
+
+    private Integer lireIdentifiantMarquerTerminee() {
         System.out.print("Identifiant de la tâche terminée [A = annuler] : ");
         String saisie = scanner.nextLine().trim();
 
         if (saisie.equalsIgnoreCase("A")) {
             System.out.println("Opération annulée.");
-            return;
+            return null;
         }
+
         try {
-            int id = Integer.parseInt(saisie);
-            gestionnaire.marquerTerminee(id);
-            System.out.println("La tâche #" + id + " est maintenant terminée.");
+            return Integer.parseInt(saisie);
         } catch (NumberFormatException e) {
             System.out.println("Erreur : " + e.getMessage());
+            return null;
         }
-    
+    }
+
+    private Integer lireIdentifiantModifierPriorite() {
+        System.out.print("Identifiant de la tâche [A = annuler] : ");
+        String saisie = scanner.nextLine().trim();
+
+        if (saisie.equalsIgnoreCase("A")) {
+            System.out.println("Opération annulée.");
+            return null;
+        }
+
+        try {
+            return Integer.parseInt(saisie);
+        } catch (NumberFormatException e) {
+            System.out.println("Erreur : l'identifiant doit être un nombre entier.");
+            return null;
+        }
     }
 
     private void modifierPriorite() {
-    if (gestionnaire.getTaches().isEmpty()) {
-        System.out.println("Aucune tâche à modifier.");
-        return;
+        if (gestionnaire.getTaches().isEmpty()) {
+            System.out.println("Aucune tâche à modifier.");
+            return;
+        }
+
+        Integer id = lireIdentifiantModifierPriorite();
+        if (id == null) return;
+
+        try {
+            Priorite priorite = lirePriorite();
+
+            gestionnaire.changerPriorite(id, priorite);
+            System.out.println("La priorité de la tâche #" + id + " est maintenant : "
+                    + priorite.getLibelle() + ".");
+        } catch (AnnulationSaisie e) {
+            System.out.println("Opération annulée.");
+        }
     }
-
-    System.out.print("Identifiant de la tâche [A = annuler] : ");
-    String saisie = scanner.nextLine().trim();
-
-    if (saisie.equalsIgnoreCase("A")) {
-        System.out.println("Opération annulée.");
-        return;
-    }
-
-    try {
-        int id = Integer.parseInt(saisie);
-        Priorite priorite = lirePriorite();
-
-        gestionnaire.changerPriorite(id, priorite);
-        System.out.println("La priorité de la tâche #" + id + " est maintenant : "
-                + priorite.getLibelle() + ".");
-    } catch (NumberFormatException e) {
-        System.out.println("Erreur : l'identifiant doit être un nombre entier.");
-    } catch (AnnulationSaisie e) {
-        System.out.println("Opération annulée.");
-    }
-}
 
     private void gererEcheance() {
         System.out.println("----- Gestion des Échéances -----");
@@ -214,7 +231,6 @@ public class InterfaceConsole {
         }
     }
 
-    
     // ----- Outils de saisie (US-02) -----
 
     /**
