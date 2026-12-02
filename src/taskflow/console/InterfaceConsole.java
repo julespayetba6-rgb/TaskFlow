@@ -1,6 +1,7 @@
 package taskflow.console;
 
 import taskflow.modele.Priorite;
+import taskflow.console.LecteurSaisies.AnnulationSaisie;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
 import java.io.IOException;
@@ -9,7 +10,6 @@ import taskflow.modele.Statut;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import java.util.Scanner;
 
 /**
  * La « salle » de TaskFlow : affiche le menu, lit les saisies
@@ -19,7 +19,7 @@ import java.util.Scanner;
 public class InterfaceConsole {
 
     private final GestionnaireTaches gestionnaire;
-    private final Scanner scanner = new Scanner(System.in);
+    private final LecteurSaisies lecteur = new LecteurSaisies();
 
     public InterfaceConsole(GestionnaireTaches gestionnaire) {
         this.gestionnaire = gestionnaire;
@@ -32,7 +32,7 @@ public class InterfaceConsole {
         boolean continuer = true;
         while (continuer) {
             afficherMenu();
-            String choix = scanner.nextLine().trim();
+            String choix = lecteur.lireLigne().trim();
             try {
                 switch (choix) {
                     case "1" -> ajouterTache();
@@ -71,11 +71,11 @@ public class InterfaceConsole {
 
     private void ajouterTache() {
         System.out.print("Titre de la tâche : ");
-        String titre = scanner.nextLine();
+        String titre = lecteur.lireLigne();
 
         try {
-            Priorite priorite = lirePriorite();
-            LocalDate echeance = lireEcheance();
+            Priorite priorite = lecteur.lirePriorite();
+            LocalDate echeance = lecteur.lireEcheance();
 
             Tache tache = gestionnaire.ajouterTache(titre, priorite, echeance);
             System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");
@@ -118,7 +118,7 @@ public class InterfaceConsole {
 
     private Integer lireIdentifiantMarquerTerminee() {
         System.out.print("Identifiant de la tâche terminée [A = annuler] : ");
-        String saisie = scanner.nextLine().trim();
+        String saisie = lecteur.lireLigne().trim();
 
         if (saisie.equalsIgnoreCase("A")) {
             System.out.println("Opération annulée.");
@@ -135,7 +135,7 @@ public class InterfaceConsole {
 
     private Integer lireIdentifiantModifierPriorite() {
         System.out.print("Identifiant de la tâche [A = annuler] : ");
-        String saisie = scanner.nextLine().trim();
+        String saisie = lecteur.lireLigne().trim();
 
         if (saisie.equalsIgnoreCase("A")) {
             System.out.println("Opération annulée.");
@@ -160,7 +160,7 @@ public class InterfaceConsole {
         if (id == null) return;
 
         try {
-            Priorite priorite = lirePriorite();
+            Priorite priorite = lecteur.lirePriorite();
 
             gestionnaire.changerPriorite(id, priorite);
             System.out.println("La priorité de la tâche #" + id + " est maintenant : "
@@ -179,7 +179,7 @@ public class InterfaceConsole {
 
         try {
             System.out.print("Votre choix : ");
-            int action = Integer.parseInt(scanner.nextLine().trim());
+            int action = Integer.parseInt(lecteur.lireLigne().trim());
 
             // Vérification de l'action choisie
             if (action < 1 || action > 3) {
@@ -188,12 +188,12 @@ public class InterfaceConsole {
             }
 
             System.out.print("Identifiant de la tâche : ");
-            int id = Integer.parseInt(scanner.nextLine().trim());
+            int id = Integer.parseInt(lecteur.lireLigne().trim());
 
             if (action == 1 || action == 2) {
                 // Demande d'échéance uniquement pour définir ou modifier
                 System.out.print("Échéance (AAAA-MM-JJ) : ");
-                LocalDate echeance = LocalDate.parse(scanner.nextLine().trim());
+                LocalDate echeance = LocalDate.parse(lecteur.lireLigne().trim());
 
                 // Appel approprié dans le Gestionnaire
                 if (action == 1) {
@@ -231,57 +231,5 @@ public class InterfaceConsole {
         }
     }
 
-    // ----- Outils de saisie (US-02) -----
 
-    /**
-     * Signal interne : l'utilisateur a choisi d'annuler la saisie.
-     */
-    private static class AnnulationSaisie extends RuntimeException {
-    }
-
-    /**
-     * Demande la priorité jusqu'à obtenir une réponse valide (Entrée = Normale).
-     */
-    private Priorite lirePriorite() {
-        while (true) {
-            System.out.print("Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : ");
-            String saisie = scanner.nextLine().trim().toUpperCase();
-
-            switch (saisie) {
-                case "", "N" -> {
-                    return Priorite.NORMALE;
-                }
-                case "B" -> {
-                    return Priorite.BASSE;
-                }
-                case "E" -> {
-                    return Priorite.ELEVEE;
-                }
-                case "A" -> throw new AnnulationSaisie();
-                default -> System.out.println("Priorité inconnue : tapez B, N, E ou A.");
-            }
-        }
-    }
-
-    /**
-     * Demande l'échéance jusqu'à obtenir une date valide (Entrée = aucune échéance).
-     */
-    private LocalDate lireEcheance() {
-        while (true) {
-            System.out.print("Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : ");
-            String saisie = scanner.nextLine().trim();
-
-            if (saisie.isEmpty()) {
-                return null;
-            }
-            if (saisie.equalsIgnoreCase("A")) {
-                throw new AnnulationSaisie();
-            }
-            try {
-                return LocalDate.parse(saisie);
-            } catch (DateTimeParseException e) {
-                System.out.println("Date invalide : utilisez le format AAAA-MM-JJ avec une date qui existe (ex. 2026-11-30).");
-            }
-        }
-    }
 }
