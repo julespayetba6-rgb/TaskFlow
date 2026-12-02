@@ -74,8 +74,8 @@ public class InterfaceConsole {
         String titre = lecteur.lireLigne();
 
         try {
-            Priorite priorite = lirePriorite();
-            LocalDate echeance = lireEcheance();
+            Priorite priorite = lecteur.lirePriorite();
+            LocalDate echeance = lecteur.lireEcheance();
 
             Tache tache = gestionnaire.ajouterTache(titre, priorite, echeance);
             System.out.println("Tâche ajoutée avec l'identifiant " + tache.getId() + ".");
@@ -160,7 +160,7 @@ public class InterfaceConsole {
         if (id == null) return;
 
         try {
-            Priorite priorite = lirePriorite();
+            Priorite priorite = lecteur.lirePriorite();
 
             gestionnaire.changerPriorite(id, priorite);
             System.out.println("La priorité de la tâche #" + id + " est maintenant : "
@@ -231,53 +231,5 @@ public class InterfaceConsole {
         }
     }
 
-    // ----- Outils de saisie (US-02) -----
 
-
-
-    /**
-     * Demande la priorité jusqu'à obtenir une réponse valide (Entrée = Normale).
-     */
-    private Priorite lirePriorite() {
-        while (true) {
-            System.out.print("Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : ");
-            String saisie = lecteur.lireLigne().trim().toUpperCase();
-
-            switch (saisie) {
-                case "", "N" -> {
-                    return Priorite.NORMALE;
-                }
-                case "B" -> {
-                    return Priorite.BASSE;
-                }
-                case "E" -> {
-                    return Priorite.ELEVEE;
-                }
-                case "A" -> throw new AnnulationSaisie();
-                default -> System.out.println("Priorité inconnue : tapez B, N, E ou A.");
-            }
-        }
-    }
-
-    /**
-     * Demande l'échéance jusqu'à obtenir une date valide (Entrée = aucune échéance).
-     */
-    private LocalDate lireEcheance() {
-        while (true) {
-            System.out.print("Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : ");
-            String saisie = lecteur.lireLigne().trim();
-
-            if (saisie.isEmpty()) {
-                return null;
-            }
-            if (saisie.equalsIgnoreCase("A")) {
-                throw new AnnulationSaisie();
-            }
-            try {
-                return LocalDate.parse(saisie);
-            } catch (DateTimeParseException e) {
-                System.out.println("Date invalide : utilisez le format AAAA-MM-JJ avec une date qui existe (ex. 2026-11-30).");
-            }
-        }
-    }
 }
