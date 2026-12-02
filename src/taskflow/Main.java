@@ -10,9 +10,11 @@ import java.nio.file.Path;
  * Utilisation : java -cp out taskflow.Main [chemin du fichier de données]
  */
 public class Main {
+    
+    private static final Path FICHIER_PAR_DEFAUT = Path.of("data", "taches.txt");
 
     public static void main(String[] args) {
-        Path fichier = args.length > 0 ? Path.of(args[0]) : Path.of("data", "taches.txt");
+        Path fichier = args.length > 0 ? Path.of(args[0]) : FICHIER_PAR_DEFAUT;
 
         GestionnaireTaches gestionnaire = new GestionnaireTaches(new FichierTaches(fichier));
 
