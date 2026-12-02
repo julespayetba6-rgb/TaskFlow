@@ -1,6 +1,7 @@
 package taskflow.console;
 
 import taskflow.modele.Priorite;
+import taskflow.console.LecteurSaisies.AnnulationSaisie;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
 import java.io.IOException;
@@ -232,11 +233,7 @@ public class InterfaceConsole {
 
     // ----- Outils de saisie (US-02) -----
 
-    /**
-     * Signal interne : l'utilisateur a choisi d'annuler la saisie.
-     */
-    private static class AnnulationSaisie extends RuntimeException {
-    }
+
 
     /**
      * Demande la priorité jusqu'à obtenir une réponse valide (Entrée = Normale).
