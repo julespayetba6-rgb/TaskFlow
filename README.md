@@ -53,6 +53,7 @@ src/taskflow/
 | 5 | Gérer l'échéance : attribuer, modifier ou retirer | US-07, US-08, US-09 |
 | 6 | Sauvegarder, avec un message clair si l'écriture échoue | US-10, US-11 |
 | 0 | Quitter avec un message d'au revoir ; un choix invalide affiche un message | US-03 |
+- Exporter la liste des tâches dans un classeur Excel (`.xlsx`) — voir [Export Excel](#export-excel)
 
 Au démarrage, les tâches sont rechargées depuis le fichier (US-13). Si le fichier est absent, la liste est vide (US-14). Les nouveaux identifiants suivent le plus grand identifiant chargé (US-12). Si le fichier est mal formé, le programme indique la ligne et le problème, puis s'arrête sans modifier le fichier (US-15).
 
@@ -93,7 +94,14 @@ Au revoir ! Fermeture de TaskFlow.
 - L'échéance est vide quand la tâche n'en a pas. Le titre est en dernier, il peut donc contenir des `;`.
 - Exemple : `2;BASSE;;A_FAIRE;Mettre à jour le guide utilisateur`
 - La sauvegarde écrit d'abord dans un fichier temporaire, puis le renomme, pour ne pas perdre l'ancienne sauvegarde en cas d'échec.
+## Export Excel
 
+L'option **7. Exporter vers Excel** du menu enregistre la liste des tâches dans un classeur Excel (`.xlsx`), lisible dans Excel ou LibreOffice.
+
+- **Nom du fichier** : TaskFlow le demande. En appuyant sur **Entrée**, le nom par défaut est `taches.xlsx`. Si l'extension `.xlsx` est oubliée, elle est ajoutée automatiquement (`rapport` → `rapport.xlsx`).
+- **Emplacement** : le nom est relatif au **dossier depuis lequel TaskFlow est lancé** (par exemple la racine du projet). On peut aussi donner un chemin, comme `exports/rapport.xlsx` ou `C:\Rapports\taches.xlsx`.
+- **Fichier existant** : il est remplacé.
+- **Contenu** : une feuille « Tâches » avec une ligne d'en-tête en gras (Identifiant, Titre, Priorité, Échéance, Statut), puis une ligne par tâche. Une tâche sans échéance a une cellule Échéance vide. La priorité et le statut utilisent les mêmes libellés qu'à l'écran (« Élevée », « À faire »…).
 ## Limites et anomalies connues
 Anomalies observées pendant les vérifications et non corrigées dans cette version (détails dans [docs/verification.md](docs/verification.md)) :
 
