@@ -1,0 +1,6 @@
+# Scripts shell : fins de ligne Unix (LF), même sous Windows, sinon bash plante
+*.sh   text eol=lf
+mvnw   text eol=lf
+
+# Scripts Windows : fins de ligne Windows (CRLF)
+*.cmd  text eol=crlf

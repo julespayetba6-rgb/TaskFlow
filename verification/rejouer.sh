@@ -13,11 +13,10 @@ cd "$(dirname "$0")/.." || exit 1   # se placer à la racine du projet
 
 # --- Comment compiler et lancer TaskFlow (à adapter après le passage à Maven) ---
 compiler() {
-    rm -rf out
-    javac -encoding UTF-8 -d out $(find src -name '*.java')
+    ./mvnw -q clean package
 }
 lancer() {
-    java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp out taskflow.Main "$@"
+    java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp target/classes taskflow.Main "$@"
 }
 
 # --- Fichier de données de départ pour chaque scénario (vide = fichier absent) ---
