@@ -6,6 +6,7 @@
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 0. Quitter
 Votre choix : Aucune tâche pour le moment.
 
@@ -16,5 +17,6 @@ Votre choix : Aucune tâche pour le moment.
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 0. Quitter
 Votre choix : Au revoir ! Fermeture de TaskFlow.

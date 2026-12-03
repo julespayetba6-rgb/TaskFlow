@@ -13,6 +13,7 @@ enum OptionMenu {
     MODIFIER_PRIORITE("4", "Modifier la priorité d'une tâche"),
     GERER_ECHEANCE("5", "Gérer l'échéance d'une tâche"),
     SAUVEGARDER("6", "Sauvegarder"),
+    EXPORTER("7", "Exporter vers Excel"),
     QUITTER("0", "Quitter");
 
     private final String code;
