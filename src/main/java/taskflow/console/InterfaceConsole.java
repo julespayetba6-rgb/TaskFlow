@@ -18,6 +18,11 @@ import java.time.format.DateTimeParseException;
  */
 public class InterfaceConsole {
 
+    // Sous-menu « Gérer l'échéance »
+    private static final int ACTION_DEFINIR = 1;
+    private static final int ACTION_MODIFIER = 2;
+    private static final int ACTION_RETIRER = 3;
+
     private final GestionnaireTaches gestionnaire;
     private final LecteurSaisies lecteur = new LecteurSaisies();
 
@@ -34,16 +39,18 @@ public class InterfaceConsole {
             afficherMenu();
             String choix = lecteur.lireLigne().trim();
             try {
-                switch (choix) {
-                    case "1" -> ajouterTache();
-                    case "2" -> afficherTaches();
-                    case "3" -> marquerTerminee();
-                    case "4" -> modifierPriorite();
-                    case "5" -> gererEcheance();
-                    case "6" -> sauvegarder();
-                    case "0" -> continuer = false;
-                    default -> {
-                        System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
+                OptionMenu option = OptionMenu.depuisCode(choix);
+                if (option == null) {
+                    System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
+                } else {
+                    switch (option) {
+                        case AJOUTER -> ajouterTache();
+                        case AFFICHER -> afficherTaches();
+                        case MARQUER_TERMINEE -> marquerTerminee();
+                        case MODIFIER_PRIORITE -> modifierPriorite();
+                        case GERER_ECHEANCE -> gererEcheance();
+                        case SAUVEGARDER -> sauvegarder();
+                        case QUITTER -> continuer = false;
                     }
                 }
             } catch (IllegalArgumentException | UnsupportedOperationException e) {
@@ -57,13 +64,9 @@ public class InterfaceConsole {
     private void afficherMenu() {
         System.out.println();
         System.out.println("===== TaskFlow =====");
-        System.out.println("1. Ajouter une tâche");
-        System.out.println("2. Afficher les tâches");
-        System.out.println("3. Marquer une tâche comme terminée");
-        System.out.println("4. Modifier la priorité d'une tâche");
-        System.out.println("5. Gérer l'échéance d'une tâche");
-        System.out.println("6. Sauvegarder");
-        System.out.println("0. Quitter");
+        for (OptionMenu option : OptionMenu.values()) {
+            System.out.println(option.getCode() + ". " + option.getLibelle());
+        }
         System.out.print("Votre choix : ");
     }
 
@@ -120,7 +123,7 @@ public class InterfaceConsole {
         System.out.print("Identifiant de la tâche terminée [A = annuler] : ");
         String saisie = lecteur.lireLigne().trim();
 
-        if (saisie.equalsIgnoreCase("A")) {
+        if (saisie.equalsIgnoreCase(LecteurSaisies.ANNULER)) {
             System.out.println("Opération annulée.");
             return null;
         }
@@ -137,7 +140,7 @@ public class InterfaceConsole {
         System.out.print("Identifiant de la tâche [A = annuler] : ");
         String saisie = lecteur.lireLigne().trim();
 
-        if (saisie.equalsIgnoreCase("A")) {
+        if (saisie.equalsIgnoreCase(LecteurSaisies.ANNULER)) {
             System.out.println("Opération annulée.");
             return null;
         }
@@ -173,37 +176,38 @@ public class InterfaceConsole {
     private void gererEcheance() {
         System.out.println("----- Gestion des Échéances -----");
         System.out.println("Choisissez une action :");
-        System.out.println("1. Définir une échéance pour une nouvelle tâche.");
-        System.out.println("2. Modifier l'échéance d'une tâche existante.");
-        System.out.println("3. Retirer l'échéance d'une tâche existante.");
+        System.out.println(ACTION_DEFINIR + ". Définir une échéance pour une nouvelle tâche.");
+        System.out.println(ACTION_MODIFIER + ". Modifier l'échéance d'une tâche existante.");
+        System.out.println(ACTION_RETIRER + ". Retirer l'échéance d'une tâche existante.");
 
         try {
             System.out.print("Votre choix : ");
             int action = Integer.parseInt(lecteur.lireLigne().trim());
 
             // Vérification de l'action choisie
-            if (action < 1 || action > 3) {
-                System.out.println("Action invalide. Veuillez choisir entre 1 et 3.");
+            if (action < ACTION_DEFINIR || action > ACTION_RETIRER) {
+                System.out.println("Action invalide. Veuillez choisir entre "
+                        + ACTION_DEFINIR + " et " + ACTION_RETIRER + ".");
                 return;
             }
 
             System.out.print("Identifiant de la tâche : ");
             int id = Integer.parseInt(lecteur.lireLigne().trim());
 
-            if (action == 1 || action == 2) {
+            if (action == ACTION_DEFINIR || action == ACTION_MODIFIER) {
                 // Demande d'échéance uniquement pour définir ou modifier
                 System.out.print("Échéance (AAAA-MM-JJ) : ");
                 LocalDate echeance = LocalDate.parse(lecteur.lireLigne().trim());
 
                 // Appel approprié dans le Gestionnaire
-                if (action == 1) {
+                if (action == ACTION_DEFINIR) {
                     gestionnaire.definirEcheance(id, echeance);
                     System.out.println("Échéance enregistrée.");
-                } else if (action == 2) {
+                } else if (action == ACTION_MODIFIER) {
                     gestionnaire.definirEcheance(id, echeance);
                     System.out.println("Échéance modifiée.");
                 }
-            } else if (action == 3) {
+            } else if (action == ACTION_RETIRER) {
                 // Retirer l'échéance
                 gestionnaire.retirerEcheance(id);
                 System.out.println("L'échéance de la tâche avec l'identifiant " + id + " a été retirée. Échéance actuelle : aucune.");
