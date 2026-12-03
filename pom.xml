@@ -18,7 +18,22 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
+    <dependencies>
+        <!-- Export Excel (.xlsx) : US « exporter la liste des tâches » (#62) -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>6.0.0</version>
+        </dependency>
 
+        <!-- POI journalise avec l'API Log4j : ce pont redirige ses messages vers SLF4J,
+             pour que toute l'application n'ait qu'une seule implémentation de journal (Logback, #61) -->
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-to-slf4j</artifactId>
+            <version>2.26.1</version>
+        </dependency>
+    </dependencies>
     <build>
         <plugins>
             <!-- Compile le code Java -->
