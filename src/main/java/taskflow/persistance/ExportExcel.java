@@ -25,6 +25,7 @@ public class ExportExcel {
     /** Nom du fichier proposé quand l'utilisateur appuie sur Entrée (documenté dans le README). */
     public static final String FICHIER_PAR_DEFAUT = "taches.xlsx";
 
+    private static final String EXTENSION = ".xlsx";
     private static final String NOM_FEUILLE = "Tâches";
     private static final String[] EN_TETES = {"Identifiant", "Titre", "Priorité", "Échéance", "Statut"};
 
@@ -33,6 +34,9 @@ public class ExportExcel {
     private static final int COL_PRIORITE = 2;
     private static final int COL_ECHEANCE = 3;
     private static final int COL_STATUT = 4;
+
+    /** Marge ajoutée après autoSizeColumn (en 1/256 de caractère) : le gras de l'en-tête est plus large. */
+    private static final int MARGE_COLONNE = 2 * 256;
 
     /**
      * Écrit les tâches dans le fichier indiqué (remplacé s'il existe déjà).
@@ -54,6 +58,7 @@ public class ExportExcel {
 
             for (int colonne = 0; colonne < EN_TETES.length; colonne++) {
                 feuille.autoSizeColumn(colonne);
+                feuille.setColumnWidth(colonne, feuille.getColumnWidth(colonne) + MARGE_COLONNE);
             }
 
             // Le fichier n'est créé qu'une fois le classeur complet : pas de fichier à moitié écrit.
@@ -62,6 +67,14 @@ public class ExportExcel {
             }
         }
         return taches.size();
+    }
+
+    /**
+     * Ajoute l'extension .xlsx si l'utilisateur l'a oubliée
+     * (sinon Windows ne sait pas ouvrir le fichier avec Excel).
+     */
+    public static String avecExtension(String nomFichier) {
+        return nomFichier.toLowerCase().endsWith(EXTENSION) ? nomFichier : nomFichier + EXTENSION;
     }
 
     private void ecrireEnTete(Workbook classeur, Sheet feuille) {

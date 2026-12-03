@@ -242,7 +242,9 @@ public class InterfaceConsole {
     private void exporterExcel() {
         System.out.print("Nom du fichier Excel [Entrée = " + ExportExcel.FICHIER_PAR_DEFAUT + "] : ");
         String saisie = lecteur.lireLigne().trim();
-        String nomFichier = saisie.isEmpty() ? ExportExcel.FICHIER_PAR_DEFAUT : saisie;
+        String nomFichier = saisie.isEmpty()
+                ? ExportExcel.FICHIER_PAR_DEFAUT
+                : ExportExcel.avecExtension(saisie);
 
         try {
             // Créé ici, et pas en attribut : POI n'est chargé que si l'utilisateur exporte.
