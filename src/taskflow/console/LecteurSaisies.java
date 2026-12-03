@@ -18,6 +18,9 @@ class LecteurSaisies {
     static class AnnulationSaisie extends RuntimeException {
     }
 
+    /** Saisie qui annule l'opération en cours (comparée sans tenir compte des majuscules). */
+    static final String ANNULER = "A";
+
     private final Scanner scanner = new Scanner(System.in);
 
     /** Lit une ligne tapée par l'utilisateur. */
@@ -43,7 +46,7 @@ class LecteurSaisies {
                 case "E" -> {
                     return Priorite.ELEVEE;
                 }
-                case "A" -> throw new AnnulationSaisie();
+                case ANNULER -> throw new AnnulationSaisie();
                 default -> System.out.println("Priorité inconnue : tapez B, N, E ou A.");
             }
         }
@@ -60,7 +63,7 @@ class LecteurSaisies {
             if (saisie.isEmpty()) {
                 return null;
             }
-            if (saisie.equalsIgnoreCase("A")) {
+            if (saisie.equalsIgnoreCase(ANNULER)) {
                 throw new AnnulationSaisie();
             }
             try {
@@ -70,4 +73,4 @@ class LecteurSaisies {
             }
         }
     }
-}
+}
