@@ -1,6 +1,9 @@
 package taskflow.console;
 import taskflow.persistance.ExportExcel;
 import java.nio.file.Path;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import taskflow.modele.Priorite;
 import taskflow.console.LecteurSaisies.AnnulationSaisie;
 import taskflow.modele.Tache;
@@ -18,6 +21,7 @@ import java.time.format.DateTimeParseException;
  * Seule cette classe utilise System.out et le clavier.
  */
 public class InterfaceConsole {
+    private static final Logger LOG = LoggerFactory.getLogger(InterfaceConsole.class);
 
     // Sous-menu « Gérer l'échéance »
     private static final int ACTION_DEFINIR = 1;
@@ -42,6 +46,7 @@ public class InterfaceConsole {
             try {
                 OptionMenu option = OptionMenu.depuisCode(choix);
                 if (option == null) {
+                    LOG.warn("Choix de menu invalide : {}", choix);
                     // Codes de 0 à N : N = nombre d'options - 1 (plus de chiffre écrit en dur)
                     System.out.println("Choix invalide : tapez un chiffre entre 0 et "
                             + (OptionMenu.values().length - 1) + ".");
@@ -231,9 +236,11 @@ public class InterfaceConsole {
             gestionnaire.sauvegarder();
             // Affiché seulement si la sauvegarde n'a pas échoué.
             int nombre = gestionnaire.getTaches().size();
+            LOG.info("Sauvegarde réussie : {} tâche(s)", nombre);
             System.out.println("Sauvegarde réussie : " + nombre
                     + (nombre > 1 ? " tâches enregistrées." : " tâche enregistrée."));
         } catch (IOException e) {
+            LOG.error("Échec de la sauvegarde", e);
             System.out.println("Erreur : impossible d'écrire dans le fichier de données.");
             System.out.println("Les modifications n'ont pas été sauvegardées.");
         }
