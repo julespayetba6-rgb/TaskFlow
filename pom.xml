@@ -20,7 +20,7 @@
     </properties>
 
     <dependencies>
-        <!-- Journalisation : Logback, qui apporte aussi l'API SLF4J -->
+
         <dependency>
             <groupId>ch.qos.logback</groupId>
             <artifactId>logback-classic</artifactId>
