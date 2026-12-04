@@ -1,5 +1,11 @@
 package taskflow.console;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import taskflow.persistance.ExportExcel;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import taskflow.modele.Priorite;
 import taskflow.console.LecteurSaisies.AnnulationSaisie;
 import taskflow.modele.Tache;
@@ -17,6 +23,7 @@ import java.time.format.DateTimeParseException;
  * Seule cette classe utilise System.out et le clavier.
  */
 public class InterfaceConsole {
+    private static final Logger LOG = LoggerFactory.getLogger(InterfaceConsole.class);
 
     // Sous-menu « Gérer l'échéance »
     private static final int ACTION_DEFINIR = 1;
@@ -41,7 +48,9 @@ public class InterfaceConsole {
             try {
                 OptionMenu option = OptionMenu.depuisCode(choix);
                 if (option == null) {
-                    System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
+                    // Codes de 0 à N : N = nombre d'options - 1 (plus de chiffre écrit en dur)
+                    System.out.println("Choix invalide : tapez un chiffre entre 0 et "
+                            + (OptionMenu.values().length - 1) + ".");
                 } else {
                     switch (option) {
                         case AJOUTER -> ajouterTache();
@@ -50,6 +59,7 @@ public class InterfaceConsole {
                         case MODIFIER_PRIORITE -> modifierPriorite();
                         case GERER_ECHEANCE -> gererEcheance();
                         case SAUVEGARDER -> sauvegarder();
+                        case EXPORTER -> exporterExcel();
                         case QUITTER -> continuer = false;
                     }
                 }
@@ -232,6 +242,33 @@ public class InterfaceConsole {
         } catch (IOException e) {
             System.out.println("Erreur : impossible d'écrire dans le fichier de données.");
             System.out.println("Les modifications n'ont pas été sauvegardées.");
+        }
+    }
+
+    private void exporterExcel() {
+        System.out.print("Nom du fichier Excel [Entrée = " + ExportExcel.FICHIER_PAR_DEFAUT + "] : ");
+        String saisie = lecteur.lireLigne().trim();
+        String nomFichier = saisie.isEmpty()
+                ? ExportExcel.FICHIER_PAR_DEFAUT
+                : ExportExcel.avecExtension(saisie);
+
+        try {
+            // Path.of est dans le try : un nom invalide (caractère interdit sous Windows)
+            // est aussi un échec d'export, pas une exception qui sortirait du menu.
+            Path fichier = Path.of(nomFichier);
+            // Créé ici, et pas en attribut : POI n'est chargé que si l'utilisateur exporte.
+            int nombre = new ExportExcel().exporter(gestionnaire.getTaches(), fichier);
+
+            // Affiché seulement si l'export n'a pas échoué (liste vide : « 0 tâche exportée »).
+            LOG.info("Export Excel réussi : {} tâche(s) vers {}", nombre, nomFichier);
+            System.out.println("Export réussi : " + nombre
+                    + (nombre > 1 ? " tâches exportées" : " tâche exportée")
+                    + " dans " + nomFichier + ".");
+        } catch (IOException | InvalidPathException e) {
+            // Dossier inexistant, fichier déjà ouvert dans Excel (verrouillé sous Windows), nom invalide…
+            LOG.error("Échec de l'export Excel vers {}", nomFichier, e);
+            System.out.println("Erreur : export impossible vers " + nomFichier + ".");
+            System.out.println("Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel.");
         }
     }
 

@@ -13,10 +13,19 @@ cd "$(dirname "$0")/.." || exit 1   # se placer à la racine du projet
 
 # --- Comment compiler et lancer TaskFlow (à adapter après le passage à Maven) ---
 compiler() {
-    ./mvnw -q clean package
+    ./mvnw -q clean package || return 1
+    # Liste des bibliothèques (Logback, SLF4J…) téléchargées par Maven
+    ./mvnw -q org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath \
+        -Dmdep.outputFile=target/classpath.txt
 }
 lancer() {
-    java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -cp target/classes taskflow.Main "$@"
+    # Séparateur de chemins : « ; » sous Windows (Git Bash), « : » sous Mac/Linux
+    case "$(uname -s)" in
+        MINGW*|MSYS*|CYGWIN*) SEP=";" ;;
+        *)                    SEP=":" ;;
+    esac
+    java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
+        -cp "target/classes${SEP}$(cat target/classpath.txt)" taskflow.Main "$@"
 }
 
 # --- Fichier de données de départ pour chaque scénario (vide = fichier absent) ---
