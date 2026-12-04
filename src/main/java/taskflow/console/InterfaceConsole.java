@@ -256,10 +256,12 @@ public class InterfaceConsole {
         try {
             // Créé ici, et pas en attribut : POI n'est chargé que si l'utilisateur exporte.
             int nombre = new ExportExcel().exporter(gestionnaire.getTaches(), Path.of(nomFichier));
+            LOG.info("Export Excel réussi : {} tâche(s) dans {}", nombre, nomFichier);
             System.out.println("Export réussi : " + nombre
                     + (nombre > 1 ? " tâches exportées" : " tâche exportée")
                     + " dans " + nomFichier + ".");
         } catch (IOException e) {
+            LOG.error("Échec de l'export Excel vers {}", nomFichier, e);
             System.out.println("Erreur : impossible d'exporter vers " + nomFichier + ".");
         }
     }
