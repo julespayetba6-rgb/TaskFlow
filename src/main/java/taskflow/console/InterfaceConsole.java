@@ -1,9 +1,11 @@
 package taskflow.console;
-import taskflow.persistance.ExportExcel;
-import java.nio.file.Path;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import taskflow.persistance.ExportExcel;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import taskflow.modele.Priorite;
 import taskflow.console.LecteurSaisies.AnnulationSaisie;
 import taskflow.modele.Tache;
@@ -46,7 +48,6 @@ public class InterfaceConsole {
             try {
                 OptionMenu option = OptionMenu.depuisCode(choix);
                 if (option == null) {
-                    LOG.warn("Choix de menu invalide : {}", choix);
                     // Codes de 0 à N : N = nombre d'options - 1 (plus de chiffre écrit en dur)
                     System.out.println("Choix invalide : tapez un chiffre entre 0 et "
                             + (OptionMenu.values().length - 1) + ".");
@@ -254,16 +255,24 @@ public class InterfaceConsole {
                 : ExportExcel.avecExtension(saisie);
 
         try {
+            // Path.of est dans le try : un nom invalide (caractère interdit sous Windows)
+            // est aussi un échec d'export, pas une exception qui sortirait du menu.
+            Path fichier = Path.of(nomFichier);
             // Créé ici, et pas en attribut : POI n'est chargé que si l'utilisateur exporte.
-            int nombre = new ExportExcel().exporter(gestionnaire.getTaches(), Path.of(nomFichier));
-            LOG.info("Export Excel réussi : {} tâche(s) dans {}", nombre, nomFichier);
+            int nombre = new ExportExcel().exporter(gestionnaire.getTaches(), fichier);
+
+            // Affiché seulement si l'export n'a pas échoué (liste vide : « 0 tâche exportée »).
+            LOG.info("Export Excel réussi : {} tâche(s) vers {}", nombre, nomFichier);
             System.out.println("Export réussi : " + nombre
                     + (nombre > 1 ? " tâches exportées" : " tâche exportée")
                     + " dans " + nomFichier + ".");
-        } catch (IOException e) {
+        } catch (IOException | InvalidPathException e) {
+            // Dossier inexistant, fichier déjà ouvert dans Excel (verrouillé sous Windows), nom invalide…
             LOG.error("Échec de l'export Excel vers {}", nomFichier, e);
-            System.out.println("Erreur : impossible d'exporter vers " + nomFichier + ".");
+            System.out.println("Erreur : export impossible vers " + nomFichier + ".");
+            System.out.println("Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel.");
         }
     }
+
 
 }

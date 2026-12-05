@@ -1,0 +1,34 @@
+
+===== TaskFlow =====
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+7. Exporter vers Excel
+0. Quitter
+Votre choix : Nom du fichier Excel [Entrée = taches.xlsx] : Erreur : export impossible vers verification/tmp/dossier-inexistant/export.xlsx.
+Vérifiez que le dossier existe et que le fichier n'est pas ouvert dans Excel.
+
+===== TaskFlow =====
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+7. Exporter vers Excel
+0. Quitter
+Votre choix : Aucune tâche pour le moment.
+
+===== TaskFlow =====
+1. Ajouter une tâche
+2. Afficher les tâches
+3. Marquer une tâche comme terminée
+4. Modifier la priorité d'une tâche
+5. Gérer l'échéance d'une tâche
+6. Sauvegarder
+7. Exporter vers Excel
+0. Quitter
+Votre choix : Au revoir ! Fermeture de TaskFlow.
