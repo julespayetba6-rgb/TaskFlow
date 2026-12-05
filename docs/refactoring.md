@@ -35,13 +35,13 @@ Emplacements au commit de l'étiquette `v1.0.0`. Chaque membre a confirmé ou co
 ## 3. Refactorings réalisés
 
 | Id | Issue | Pull request | Auteur |
-|---|---|---|---|
+|---|---|--|---|
 | R1 | [#42](https://github.com/julespayetba6-rgb/TaskFlow/issues/42) | [#50](https://github.com/julespayetba6-rgb/TaskFlow/pull/50) | Elhadj Mamadou Malick Barry |
 | R2 | [#43](https://github.com/julespayetba6-rgb/TaskFlow/issues/43) | [#59](https://github.com/julespayetba6-rgb/TaskFlow/pull/59) | Elhadj Mamadou Malick Barry |
 | R4 | [#45](https://github.com/julespayetba6-rgb/TaskFlow/issues/45) | [#58](https://github.com/julespayetba6-rgb/TaskFlow/pull/58) | Astrid Ivan Kamto |
 | R5 | [#46](https://github.com/julespayetba6-rgb/TaskFlow/issues/46) | [#51](https://github.com/julespayetba6-rgb/TaskFlow/pull/51) | Moussa Camara |
 | R6 | [#47](https://github.com/julespayetba6-rgb/TaskFlow/issues/47) | [#55](https://github.com/julespayetba6-rgb/TaskFlow/pull/55) | Alpha Ibrahima Sow |
-| R7 | [#48](https://github.com/julespayetba6-rgb/TaskFlow/issues/48) | À COMPLÉTER | Souleymane Ba |
+| R7 | [#48](https://github.com/julespayetba6-rgb/TaskFlow/issues/48) | [#65](https://github.com/julespayetba6-rgb/TaskFlow/pull/65) | Souleymane Ba |
 | R8 | [#49](https://github.com/julespayetba6-rgb/TaskFlow/issues/49) | [#54](https://github.com/julespayetba6-rgb/TaskFlow/pull/54) | Souleymane Ba |
 
 R3 n'a pas été réalisé faute de temps ; il reste au backlog.
@@ -156,4 +156,35 @@ Ce que ça facilite : le menu est défini à un seul endroit. Ajouter l'option �
 
 ### R7 — Extract Class : `LecteurSaisies`
 
-À COMPLÉTER après la fusion de R7.
+Avant : `InterfaceConsole` (278 lignes) faisait deux métiers : le menu et les messages, mais aussi la lecture des saisies.
+
+```java
+public class InterfaceConsole {
+    private final Scanner scanner = new Scanner(System.in);
+    // … menu, messages …
+    private static class AnnulationSaisie extends RuntimeException { }
+    private Priorite lirePriorite() { … scanner.nextLine() … }
+    private LocalDate lireEcheance() { … scanner.nextLine() … }
+}
+```
+
+Après : une classe dédiée, seule propriétaire du `Scanner`.
+
+```java
+class LecteurSaisies {
+    static class AnnulationSaisie extends RuntimeException { }
+    private final Scanner scanner = new Scanner(System.in);
+    String lireLigne() { … }
+    Priorite lirePriorite() { … }
+    LocalDate lireEcheance() { … }
+}
+
+public class InterfaceConsole {
+    private final LecteurSaisies lecteur = new LecteurSaisies();
+    // … menu et messages uniquement …
+}
+```
+
+Réalisé à la main en 3 petits pas (créer la classe et y déplacer le `Scanner`, puis `AnnulationSaisie`, puis `lirePriorite` et `lireEcheance`), 9/9 après chacun.
+
+Ce que ça facilite : une nouvelle saisie (par exemple le nom du fichier d'export du volet C) se range dans `LecteurSaisies`, sans alourdir le menu.
