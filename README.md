@@ -114,3 +114,26 @@ Limites :
 
 - On ne peut ni supprimer une tâche ni modifier son titre (hors du périmètre demandé).
 - Les tests automatiques se limitent au chargement du fichier (`test/taskflow/persistance/TestChargement.java`) ; les tests JUnit sont prévus pour la suite du cours.
+
+
+## Version 1.1.0 (mini-projet 2)
+
+Release : https://github.com/julespayetba6-rgb/TaskFlow/releases/tag/v1.1.0
+
+### Prérequis et construction
+
+- JDK 17 ou plus récent. **Maven n'a pas besoin d'être installé** : le Maven Wrapper le télécharge.
+- Construire : `./mvnw clean package` (Windows : `mvnw.cmd clean package`)
+- Lancer : `java -jar target/taskflow-1.1.0.jar` (ou le JAR téléchargé depuis la release : `java -jar taskflow-1.1.0.jar`)
+
+### Emplacements
+
+- Données : `data/taches.txt`, **relatif au dossier depuis lequel on lance** le programme (aussi avec le JAR). Format inchangé depuis la version 1.0.0 : un fichier créé par la 1.0.0 est rechargé sans perte.
+- Journal : `logs/taskflow.log` (date, niveau, classe, message). Rien ne s'affiche dans la console.
+- Export Excel : option **7**. Nom saisi par l'utilisateur (`.xlsx` ajouté si besoin), ou `taches.xlsx` par défaut, dans le dossier courant. Colonnes : Identifiant, Titre, Priorité, Échéance, Statut ; une tâche sans échéance a une cellule vide. Liste vide : le classeur ne contient que l'en-tête. Export impossible : message d'erreur clair, journalisé, sans annonce de succès.
+
+### Limites connues (1.1.0)
+
+- R3 (découper `gererEcheance`) n'a pas été réalisé.
+- Les anomalies A1 à A4 du mini-projet 1 ne sont pas corrigées (voir `docs/verification.md`).
+- 

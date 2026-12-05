@@ -43,3 +43,22 @@ Ce document présente les scénarios réellement exécutés, avec des données f
 | A4 | 8 | Sous-menu Échéance : les choix 1 et 2 font la même opération ; retirer une échéance absente affiche une confirmation | Faible |
 
 Ces anomalies sont reprises dans la section « Limites et anomalies connues » du README et pourront être traitées dans la partie suivante du projet.
+
+
+## Mini-projet 2 (version 1.1.0)
+
+Exécuté sous Windows, JDK 23, à partir d'une copie neuve de `main` (aucun fichier `target/` ni `logs/`).
+
+| # | Scénario | Données | Résultat attendu | Résultat observé | Conclusion |
+|---|---|---|---|---|---|
+| 1 | Non-régression | `bash verification/rejouer.sh` (9 scénarios, références v1.0.0) | Sortie identique | 9/9 après chaque refactoring et à la livraison | Conforme |
+| 2 | Données de la 1.0.0 | `verification/donnees/taches-v1.txt` (sauvegardé par v1.0.0), scénario 07 | Rechargé sans perte | Les 2 tâches reviennent, nouvel identifiant 3 | Conforme |
+| 3 | Construction depuis une copie neuve | `./mvnw clean package` puis `java -jar target/…jar` | Build réussi, le JAR se lance | BUILD SUCCESS, le menu s'affiche | Conforme |
+| 4 | JAR de la release | `java -jar taskflow-1.1.0.jar` téléchargé depuis la release | Démarre avec seulement Java | Voir la note ci-dessous | Conforme |
+| 5 | Export nominal | 1 tâche « Rapport », option 7, nom `ok` | Classeur avec en-tête et la tâche | « Export réussi : 1 tâche exportée dans ok.xlsx » | Conforme |
+| 6 | Export d'une liste vide | Aucune tâche, option 7, nom `vide` | En-tête seul | « Export réussi : 0 tâche exportée dans vide.xlsx » | Conforme |
+| 7 | Échec d'export | Nom `dossier-inexistant/x` | Message clair, journalisé, pas de succès | « Erreur : impossible d'exporter vers dossier-inexistant/x.xlsx. », exception dans le journal | Conforme |
+| 8 | Journal | `logs/taskflow.log` après les scénarios | Événements INFO / WARN / ERROR, identifiants seulement | Démarrage, arrêt, tâches chargées, sauvegarde, export (INFO) ; choix invalide, identifiant inconnu, déjà terminée (WARN) ; fichier mal formé, échec d'export (ERROR) | Conforme |
+| 9 | Message Log4j | Export avec POI | Aucun message Log4j ni SLF4J dans la console | Aucun (pont `log4j-to-slf4j`, voir `docs/build.md`) | Conforme |
+
+Note sur le scénario 4 : le JAR joint à la release est celui produit par `./mvnw clean package` sur l'étiquette `v1.1.0`, puis relancé avec `java -jar` après téléchargement.
