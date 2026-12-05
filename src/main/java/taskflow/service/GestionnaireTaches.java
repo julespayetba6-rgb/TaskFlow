@@ -11,7 +11,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public class GestionnaireTaches {
+    private static final Logger LOG = LoggerFactory.getLogger(GestionnaireTaches.class);
 
 /**
  * La « cuisine » de TaskFlow : applique les règles sur les tâches.
@@ -70,14 +74,18 @@ public class GestionnaireTaches {
         Tache nouvelle = new Tache(prochainId, titre.trim(), prioriteFinale, echeance, Statut.A_FAIRE);
         prochainId++;
         taches.add(nouvelle);
+        LOG.info("Tâche {} ajoutée", nouvelle.getId());
         return nouvelle;
     }
 
 
     public void marquerTerminee(int id) {
-    Tache tache = trouverTache(id);       
-    tache.setStatut(Statut.TERMINEE);
-}
+        Tache tache = trouverTache(id);
+        if (tache.getStatut() == Statut.TERMINEE) {
+            LOG.warn("Tâche {} déjà terminée", id);
+        }
+        tache.setStatut(Statut.TERMINEE);
+    }
         
     
 
@@ -109,6 +117,7 @@ public class GestionnaireTaches {
                 return tache;
             }
         }
+        LOG.warn("Identifiant inconnu : {}", id);
         throw new IllegalArgumentException("Aucune tâche ne porte l'identifiant " + id + ".");
     }
 
