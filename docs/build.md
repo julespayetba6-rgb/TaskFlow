@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 
 ## Arbre des dépendances (./mvnw dependency:tree)
 
@@ -29,7 +28,6 @@ ca.inf1763.equipe16:taskflow:jar:1.1.0-SNAPSHOT
 - Maven Wrapper (`mvnw`, `mvnw.cmd`, `.mvn/`) : télécharge la bonne version de Maven ; aucune installation de Maven n'est nécessaire.
 
 Cycle de vie utilisé par `./mvnw clean package` : `clean` → `compile` → `test` → `package` (création du JAR, puis du JAR exécutable par shade).
-=======
 # Construction et dépendances de TaskFlow
 
 ## Export Excel : Apache POI et pont Log4j (#62)
@@ -64,4 +62,3 @@ Ainsi, tous les journaux (ceux de TaskFlow et ceux de POI) passent par une seule
     SLF4J(W): Defaulting to no-operation (NOP) logger implementation
 
 Une fois Logback présent, ce message disparaît : plus aucun message de journal ne s'affiche dans la console pendant un export (scénario 9 de la vérification).
->>>>>>> origin/main
