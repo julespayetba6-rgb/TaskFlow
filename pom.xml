@@ -19,6 +19,12 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
     <dependencies>
+        <!-- Journalisation : Logback, qui apporte aussi l'API SLF4J (T-04) -->
+        <dependency>
+            <groupId>ch.qos.logback</groupId>
+            <artifactId>logback-classic</artifactId>
+            <version>1.6.8</version>
+        </dependency>
         <!-- Export Excel (.xlsx) : US « exporter la liste des tâches » (#62) -->
         <dependency>
             <groupId>org.apache.poi</groupId>
