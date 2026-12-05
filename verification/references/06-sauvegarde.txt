@@ -6,6 +6,7 @@
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 0. Quitter
 Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : Tâche ajoutée avec l'identifiant 1.
 
@@ -16,6 +17,7 @@ Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élev�
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 0. Quitter
 Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : Tâche ajoutée avec l'identifiant 2.
 
@@ -26,6 +28,7 @@ Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élev�
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 0. Quitter
 Votre choix : Identifiant de la tâche terminée [A = annuler] : La tâche #2 est maintenant terminée.
 
@@ -36,6 +39,7 @@ Votre choix : Identifiant de la tâche terminée [A = annuler] : La tâche #2 es
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 0. Quitter
 Votre choix : Sauvegarde réussie : 2 tâches enregistrées.
 
@@ -46,5 +50,6 @@ Votre choix : Sauvegarde réussie : 2 tâches enregistrées.
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
 0. Quitter
 Votre choix : Au revoir ! Fermeture de TaskFlow.
