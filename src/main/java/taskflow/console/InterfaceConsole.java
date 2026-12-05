@@ -1,8 +1,9 @@
 package taskflow.console;
+import taskflow.persistance.ExportExcel;
+import java.nio.file.Path;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import taskflow.modele.Priorite;
 import taskflow.console.LecteurSaisies.AnnulationSaisie;
 import taskflow.modele.Tache;
@@ -46,7 +47,9 @@ public class InterfaceConsole {
                 OptionMenu option = OptionMenu.depuisCode(choix);
                 if (option == null) {
                     LOG.warn("Choix de menu invalide : {}", choix);
-                    System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
+                    // Codes de 0 à N : N = nombre d'options - 1 (plus de chiffre écrit en dur)
+                    System.out.println("Choix invalide : tapez un chiffre entre 0 et "
+                            + (OptionMenu.values().length - 1) + ".");
                 } else {
                     switch (option) {
                         case AJOUTER -> ajouterTache();
@@ -55,6 +58,7 @@ public class InterfaceConsole {
                         case MODIFIER_PRIORITE -> modifierPriorite();
                         case GERER_ECHEANCE -> gererEcheance();
                         case SAUVEGARDER -> sauvegarder();
+                        case EXPORTER -> exporterExcel();
                         case QUITTER -> continuer = false;
                     }
                 }
@@ -242,5 +246,24 @@ public class InterfaceConsole {
         }
     }
 
+    private void exporterExcel() {
+        System.out.print("Nom du fichier Excel [Entrée = " + ExportExcel.FICHIER_PAR_DEFAUT + "] : ");
+        String saisie = lecteur.lireLigne().trim();
+        String nomFichier = saisie.isEmpty()
+                ? ExportExcel.FICHIER_PAR_DEFAUT
+                : ExportExcel.avecExtension(saisie);
+
+        try {
+            // Créé ici, et pas en attribut : POI n'est chargé que si l'utilisateur exporte.
+            int nombre = new ExportExcel().exporter(gestionnaire.getTaches(), Path.of(nomFichier));
+            LOG.info("Export Excel réussi : {} tâche(s) dans {}", nombre, nomFichier);
+            System.out.println("Export réussi : " + nombre
+                    + (nombre > 1 ? " tâches exportées" : " tâche exportée")
+                    + " dans " + nomFichier + ".");
+        } catch (IOException e) {
+            LOG.error("Échec de l'export Excel vers {}", nomFichier, e);
+            System.out.println("Erreur : impossible d'exporter vers " + nomFichier + ".");
+        }
+    }
 
 }
