@@ -41,3 +41,9 @@ verification/tmp/
 
 target/
 logs/
+
+# Configuration locale : contient la clé secrète, JAMAIS dans le dépôt
+.env
+
+# Exports Excel locaux
+exports/
