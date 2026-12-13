@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+*.env
+.idea
+*.iml
+docs
+data
+META-INF
+*.txt
+target/*
+!target/*.jar
