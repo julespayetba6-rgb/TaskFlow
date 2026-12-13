@@ -52,6 +52,7 @@ src/taskflow/
 | 4 | Modifier la priorité d'une tâche | US-06 |
 | 5 | Gérer l'échéance : attribuer, modifier ou retirer | US-07, US-08, US-09 |
 | 6 | Sauvegarder, avec un message clair si l'écriture échoue | US-10, US-11 |
+| 8 | Envoyer le résumé des tâches au service de rapports (envoi simulé) — voir [Résumé des tâches](#résumé-des-tâches) | #81 |
 | 0 | Quitter avec un message d'au revoir ; un choix invalide affiche un message | US-03 |
 - Exporter la liste des tâches dans un classeur Excel (`.xlsx`) — voir [Export Excel](#export-excel)
 
@@ -102,6 +103,17 @@ L'option **7. Exporter vers Excel** du menu enregistre la liste des tâches dans
 - **Emplacement** : le nom est relatif au **dossier depuis lequel TaskFlow est lancé** (par exemple la racine du projet). On peut aussi donner un chemin, comme `exports/rapport.xlsx` ou `C:\Rapports\taches.xlsx`.
 - **Fichier existant** : il est remplacé.
 - **Contenu** : une feuille « Tâches » avec une ligne d'en-tête en gras (Identifiant, Titre, Priorité, Échéance, Statut), puis une ligne par tâche. Une tâche sans échéance a une cellule Échéance vide. La priorité et le statut utilisent les mêmes libellés qu'à l'écran (« Élevée », « À faire »…).
+## Résumé des tâches
+
+L'option **8. Envoyer le résumé au service de rapports** affiche :
+
+- le nombre de tâches **à faire** et **terminées** ;
+- le nombre de tâches **en retard** (échéance passée et tâche non terminée) ;
+- l'adresse du service de rapports (`rapports.url`, différente selon l'environnement) ;
+- la clé d'accès **masquée** : les 4 premiers caractères suivis de `****` (la clé complète n'est jamais affichée ni écrite dans le journal).
+
+L'envoi est **simulé** : aucun appel réseau n'est fait, TaskFlow indique seulement « Envoi simulé ».
+
 ## Limites et anomalies connues
 Anomalies observées pendant les vérifications et non corrigées dans cette version (détails dans [docs/verification.md](docs/verification.md)) :
 
