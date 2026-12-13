@@ -11,6 +11,15 @@
 set -u
 cd "$(dirname "$0")/.." || exit 1   # se placer à la racine du projet
 
+# --- Configuration (MP3) : la clé secrète vient du fichier .env (jamais versionné) ---
+if [ -f .env ]; then
+    set -a; . <(tr -d '\r' < .env); set +a
+fi
+if [ -z "${RAPPORTS_CLE:-}" ]; then
+    echo "RAPPORTS_CLE n'est pas définie : copiez .env.example en .env et mettez-y une clé de test."
+    exit 1
+fi
+
 # --- Comment compiler et lancer TaskFlow (à adapter après le passage à Maven) ---
 compiler() {
     ./mvnw -q clean package || return 1
