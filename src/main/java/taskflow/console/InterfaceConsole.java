@@ -10,6 +10,7 @@ import taskflow.modele.Priorite;
 import taskflow.console.LecteurSaisies.AnnulationSaisie;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
+import taskflow.service.ResumeTaches;
 import java.io.IOException;
 
 import taskflow.modele.Statut;
@@ -63,6 +64,7 @@ public class InterfaceConsole {
                         case GERER_ECHEANCE -> gererEcheance();
                         case SAUVEGARDER -> sauvegarder();
                         case EXPORTER -> exporterExcel();
+                        case RESUME -> envoyerResume();
                         case QUITTER -> continuer = false;
                     }
                 }
@@ -271,6 +273,25 @@ public class InterfaceConsole {
             LOG.error("Échec de l'export Excel vers {}", cible, e);
             System.out.println("Erreur : impossible d'exporter vers " + cible + ".");
         }
+    }
+
+    /**
+     * Résumé des tâches envoyé au service de rapports (envoi simulé : aucun appel réseau).
+     * On affiche l'adresse du service et la clé MASQUÉE, jamais la clé complète.
+     */
+    private void envoyerResume() {
+        ResumeTaches resume = gestionnaire.resumer(LocalDate.now());
+
+        System.out.println();
+        System.out.println("----- Résumé des tâches -----");
+        System.out.println(Statut.A_FAIRE.getLibelle() + " : " + resume.aFaire());
+        System.out.println(Statut.TERMINEE.getLibelle() + " : " + resume.terminees());
+        System.out.println("En retard : " + resume.enRetard());
+        System.out.println("Service de rapports : " + configuration.getRapportsUrl());
+        System.out.println("Clé d'accès : " + configuration.getRapportsCleMasquee());
+        System.out.println("Envoi simulé : aucune donnée n'a été transmise.");
+        LOG.info("Résumé envoyé (simulation) vers {} : {} à faire, {} terminée(s), {} en retard",
+                configuration.getRapportsUrl(), resume.aFaire(), resume.terminees(), resume.enRetard());
     }
 
 }

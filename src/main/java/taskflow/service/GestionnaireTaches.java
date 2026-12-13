@@ -55,6 +55,28 @@ public class GestionnaireTaches {
         return Collections.unmodifiableList(taches);
     }
 
+    /**
+     * Calcule le résumé des tâches : nombre par statut et nombre en retard.
+     * La date du jour est passée en argument pour que le calcul soit testable
+     * (la règle « en retard » est celle de Tache.estEnRetard).
+     */
+    public ResumeTaches resumer(LocalDate aujourdHui) {
+        int aFaire = 0;
+        int terminees = 0;
+        int enRetard = 0;
+        for (Tache tache : taches) {
+            if (tache.getStatut() == Statut.TERMINEE) {
+                terminees++;
+            } else {
+                aFaire++;
+            }
+            if (tache.estEnRetard(aujourdHui)) {
+                enRetard++;
+            }
+        }
+        return new ResumeTaches(aFaire, terminees, enRetard);
+    }
+
     // ----- Actions sur les tâches -----
 
     /**
