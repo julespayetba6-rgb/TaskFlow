@@ -41,3 +41,12 @@ verification/tmp/
 
 target/
 logs/
+
+# Configuration locale : contient la clé secrète, ne JAMAIS commiter (MP3, section 4.3)
+.env
+
+# Exports Excel récupérés depuis le conteneur Docker (MP3, section 5.2)
+exports/
+
+# Fichier de données local de TaskFlow
+data/
