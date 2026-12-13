@@ -149,7 +149,7 @@ public class TestChargement {
         try {
             System.setIn(new ByteArrayInputStream(entree.getBytes(StandardCharsets.UTF_8)));
 
-            InterfaceConsole console = new InterfaceConsole(gestionnaire);
+            InterfaceConsole console = new InterfaceConsole(gestionnaire, taskflow.config.Configuration.charger(java.util.Map.of("RAPPORTS_CLE", "cle-factice-pour-tests"), new java.util.Properties()));
             console.demarrer();
         } finally {
             System.setIn(sysInOrig);
@@ -178,7 +178,7 @@ public class TestChargement {
         try {
             System.setIn(new ByteArrayInputStream(entree.getBytes(StandardCharsets.UTF_8)));
 
-            InterfaceConsole console = new InterfaceConsole(gestionnaire);
+            InterfaceConsole console = new InterfaceConsole(gestionnaire, taskflow.config.Configuration.charger(java.util.Map.of("RAPPORTS_CLE", "cle-factice-pour-tests"), new java.util.Properties()));
             console.demarrer();
         } finally {
             System.setIn(sysInOrig);
@@ -204,7 +204,7 @@ public class TestChargement {
         try {
             System.setIn(new ByteArrayInputStream(entree.getBytes(StandardCharsets.UTF_8)));
 
-            InterfaceConsole console = new InterfaceConsole(gestionnaire);
+            InterfaceConsole console = new InterfaceConsole(gestionnaire, taskflow.config.Configuration.charger(java.util.Map.of("RAPPORTS_CLE", "cle-factice-pour-tests"), new java.util.Properties()));
             console.demarrer();
         } finally {
             System.setIn(sysInOrig);
@@ -236,7 +236,7 @@ public class TestChargement {
         try {
             System.setIn(new ByteArrayInputStream(entree.getBytes(StandardCharsets.UTF_8)));
 
-            InterfaceConsole console = new InterfaceConsole(gestionnaire);
+            InterfaceConsole console = new InterfaceConsole(gestionnaire, taskflow.config.Configuration.charger(java.util.Map.of("RAPPORTS_CLE", "cle-factice-pour-tests"), new java.util.Properties()));
             console.demarrer();
         } finally {
             System.setIn(sysInOrig);
@@ -266,7 +266,7 @@ public class TestChargement {
         try {
             System.setIn(new ByteArrayInputStream(entree.getBytes(StandardCharsets.UTF_8)));
 
-            InterfaceConsole console = new InterfaceConsole(gestionnaire);
+            InterfaceConsole console = new InterfaceConsole(gestionnaire, taskflow.config.Configuration.charger(java.util.Map.of("RAPPORTS_CLE", "cle-factice-pour-tests"), new java.util.Properties()));
             console.demarrer();
         } finally {
             System.setIn(sysInOrig);
