@@ -17,13 +17,13 @@ import org.slf4j.LoggerFactory;
 public class GestionnaireTaches {
     private static final Logger LOG = LoggerFactory.getLogger(GestionnaireTaches.class);
 
-/**
- * La « cuisine » de TaskFlow : applique les règles sur les tâches.
- * Règle d'équipe pour les erreurs :
- * - donnée invalide ou identifiant inconnu : IllegalArgumentException("message clair")
- * - fonctionnalité pas encore codée : UnsupportedOperationException("... (US-xx)")
- * Le message est affiché tel quel à l'utilisateur par la console.
- */
+    /**
+     * La « cuisine » de TaskFlow : applique les règles sur les tâches.
+     * Règle d'équipe pour les erreurs :
+     * - donnée invalide ou identifiant inconnu : IllegalArgumentException("message clair")
+     * - fonctionnalité pas encore codée : UnsupportedOperationException("... (US-xx)")
+     * Le message est affiché tel quel à l'utilisateur par la console.
+     */
 
     private final DepotTaches depot;
     private final List<Tache> taches = new ArrayList<>();
@@ -108,11 +108,20 @@ public class GestionnaireTaches {
         }
         tache.setStatut(Statut.TERMINEE);
     }
-        
-    
 
 
+
+
+    /**
+     * Change la priorité d'une tâche (US-06).
+     *
+     * @throws IllegalArgumentException si la priorité est absente (null) ou si l'identifiant est inconnu
+     */
     public void changerPriorite(int id, Priorite nouvellePriorite) {
+        // Correctif #77 : sans ce contrôle, la tâche restait sans priorité et l'affichage plantait
+        if (nouvellePriorite == null) {
+            throw new IllegalArgumentException("La priorité est obligatoire : choisissez Basse, Normale ou Élevée.");
+        }
 
         Tache tache = trouverTache(id);
         tache.setPriorite(nouvellePriorite);
@@ -127,10 +136,10 @@ public class GestionnaireTaches {
         // Recherche de la tâche par son identifiant
         Tache tache = trouverTache(id);
 
-         // Définit la nouvelle échéance
+        // Définit la nouvelle échéance
         tache.setEcheance(echeance);
     }
-    
+
 
     /** Recherche une tâche par son identifiant ; lève une exception si elle n'existe pas. */
     private Tache trouverTache(int id) {
@@ -153,4 +162,3 @@ public class GestionnaireTaches {
 
 
 }
-
