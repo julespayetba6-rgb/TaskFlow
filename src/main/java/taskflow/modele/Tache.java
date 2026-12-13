@@ -50,6 +50,14 @@ public class Tache {
         return echeance != null;
     }
 
+    /** Vrai si l'échéance est passée et que la tâche n'est pas terminée. */
+    public boolean estEnRetard(LocalDate aujourdHui) {
+        if (echeance == null || aujourdHui == null) {
+            return false;
+        }
+        return echeance.isBefore(aujourdHui) && statut != Statut.TERMINEE;
+    }
+
     // ----- Modification des informations (setters) -----
 
     public void setPriorite(Priorite priorite) {
