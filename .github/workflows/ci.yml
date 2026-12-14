@@ -25,6 +25,34 @@ jobs:
       - name: Compiler et lancer les tests
         run: ./mvnw -B verify
 
+      # ----- #83 : lancer un scénario avec le JAR, en environnement test -----
+      - name: Scénario 02 en environnement test (JAR + diff avec la référence)
+        env:
+          APP_ENV: test
+          RAPPORTS_CLE: ${{ secrets.RAPPORTS_CLE }}
+        run: |
+          if [ -z "${RAPPORTS_CLE:-}" ]; then
+            echo "::error::Le secret RAPPORTS_CLE est absent (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          JAR=$(ls target/taskflow-*.jar)
+          SORTIE="$RUNNER_TEMP/sortie.txt"
+          CODE=0
+          java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 \
+            -jar "$JAR" "$RUNNER_TEMP/taches.txt" \
+            < verification/scenarios/02-ajout-valide.txt > "$SORTIE" 2>&1 || CODE=$?
+          if [ "$CODE" -ne 0 ]; then
+            echo "::error::TaskFlow s'est arrêté avec le code $CODE :"
+            cat "$SORTIE"
+            exit 1
+          fi
+          if ! diff --strip-trailing-cr verification/references/02-ajout-valide.txt "$SORTIE"; then
+            echo "::error::La sortie du scénario 02-ajout-valide est différente de la référence."
+            exit 1
+          fi
+          grep "Environnement" logs/taskflow.log | tail -1
+          echo "Scénario 02-ajout-valide identique à la référence (APP_ENV=$APP_ENV)."
+
       - name: Conserver le JAR
         uses: actions/upload-artifact@v4
         with:
