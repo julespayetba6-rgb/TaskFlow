@@ -174,11 +174,7 @@ public class InterfaceConsole {
     }
 
     private void gererEcheance() {
-        System.out.println("----- Gestion des Échéances -----");
-        System.out.println("Choisissez une action :");
-        System.out.println(ACTION_DEFINIR + ". Définir une échéance pour une nouvelle tâche.");
-        System.out.println(ACTION_MODIFIER + ". Modifier l'échéance d'une tâche existante.");
-        System.out.println(ACTION_RETIRER + ". Retirer l'échéance d'une tâche existante.");
+        afficherSousMenuEcheance();
 
         try {
             System.out.print("Votre choix : ");
@@ -220,6 +216,15 @@ public class InterfaceConsole {
         } catch (IllegalArgumentException e) {
             System.out.println("Erreur : " + e.getMessage());
         }
+    }
+
+    /** Affiche le titre et les 3 actions du sous-menu « Gérer l'échéance ». */
+    private void afficherSousMenuEcheance() {
+        System.out.println("----- Gestion des Échéances -----");
+        System.out.println("Choisissez une action :");
+        System.out.println(ACTION_DEFINIR + ". Définir une échéance pour une nouvelle tâche.");
+        System.out.println(ACTION_MODIFIER + ". Modifier l'échéance d'une tâche existante.");
+        System.out.println(ACTION_RETIRER + ". Retirer l'échéance d'une tâche existante.");
     }
 
     private void sauvegarder() {
