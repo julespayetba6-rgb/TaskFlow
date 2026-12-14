@@ -1,5 +1,7 @@
 package taskflow.console;
+import taskflow.config.Configuration;
 import taskflow.persistance.ExportExcel;
+import java.nio.file.Files;
 import java.nio.file.Path;
 
 import org.slf4j.Logger;
@@ -8,6 +10,7 @@ import taskflow.modele.Priorite;
 import taskflow.console.LecteurSaisies.AnnulationSaisie;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
+import taskflow.service.ResumeTaches;
 import java.io.IOException;
 
 import taskflow.modele.Statut;
@@ -29,10 +32,12 @@ public class InterfaceConsole {
     private static final int ACTION_RETIRER = 3;
 
     private final GestionnaireTaches gestionnaire;
+    private final Configuration configuration;
     private final LecteurSaisies lecteur = new LecteurSaisies();
 
-    public InterfaceConsole(GestionnaireTaches gestionnaire) {
+    public InterfaceConsole(GestionnaireTaches gestionnaire, Configuration configuration) {
         this.gestionnaire = gestionnaire;
+        this.configuration = configuration;
     }
 
     /**
@@ -59,6 +64,7 @@ public class InterfaceConsole {
                         case GERER_ECHEANCE -> gererEcheance();
                         case SAUVEGARDER -> sauvegarder();
                         case EXPORTER -> exporterExcel();
+                        case RESUME -> envoyerResume();
                         case QUITTER -> continuer = false;
                     }
                 }
@@ -111,7 +117,7 @@ public class InterfaceConsole {
             System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
                     statut, tache.getId(), tache.getTitre(), tache.getPriorite().getLibelle(), echeance);
 
-    }
+        }
     }
 
     private void marquerTerminee() {
@@ -252,18 +258,40 @@ public class InterfaceConsole {
         String nomFichier = saisie.isEmpty()
                 ? ExportExcel.FICHIER_PAR_DEFAUT
                 : ExportExcel.avecExtension(saisie);
+        // Le dossier des exports vient de la configuration (taskflow.exports / TASKFLOW_EXPORTS)
+        Path cible = configuration.getExports().resolve(nomFichier);
 
         try {
+            Files.createDirectories(configuration.getExports());
             // Créé ici, et pas en attribut : POI n'est chargé que si l'utilisateur exporte.
-            int nombre = new ExportExcel().exporter(gestionnaire.getTaches(), Path.of(nomFichier));
-            LOG.info("Export Excel réussi : {} tâche(s) dans {}", nombre, nomFichier);
+            int nombre = new ExportExcel().exporter(gestionnaire.getTaches(), cible);
+            LOG.info("Export Excel réussi : {} tâche(s) dans {}", nombre, cible);
             System.out.println("Export réussi : " + nombre
                     + (nombre > 1 ? " tâches exportées" : " tâche exportée")
-                    + " dans " + nomFichier + ".");
+                    + " dans " + cible + ".");
         } catch (IOException e) {
-            LOG.error("Échec de l'export Excel vers {}", nomFichier, e);
-            System.out.println("Erreur : impossible d'exporter vers " + nomFichier + ".");
+            LOG.error("Échec de l'export Excel vers {}", cible, e);
+            System.out.println("Erreur : impossible d'exporter vers " + cible + ".");
         }
+    }
+
+    /**
+     * Résumé des tâches envoyé au service de rapports (envoi simulé : aucun appel réseau).
+     * On affiche l'adresse du service et la clé MASQUÉE, jamais la clé complète.
+     */
+    private void envoyerResume() {
+        ResumeTaches resume = gestionnaire.resumer(LocalDate.now());
+
+        System.out.println();
+        System.out.println("----- Résumé des tâches -----");
+        System.out.println(Statut.A_FAIRE.getLibelle() + " : " + resume.aFaire());
+        System.out.println(Statut.TERMINEE.getLibelle() + " : " + resume.terminees());
+        System.out.println("En retard : " + resume.enRetard());
+        System.out.println("Service de rapports : " + configuration.getRapportsUrl());
+        System.out.println("Clé d'accès : " + configuration.getRapportsCleMasquee());
+        System.out.println("Envoi simulé : aucune donnée n'a été transmise.");
+        LOG.info("Résumé envoyé (simulation) vers {} : {} à faire, {} terminée(s), {} en retard",
+                configuration.getRapportsUrl(), resume.aFaire(), resume.terminees(), resume.enRetard());
     }
 
 }

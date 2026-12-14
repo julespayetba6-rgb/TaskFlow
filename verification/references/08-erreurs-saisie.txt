@@ -7,8 +7,9 @@
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
-Votre choix : Choix invalide : tapez un chiffre entre 0 et 7.
+Votre choix : Choix invalide : tapez un chiffre entre 0 et 8.
 
 ===== TaskFlow =====
 1. Ajouter une tâche
@@ -18,8 +19,9 @@ Votre choix : Choix invalide : tapez un chiffre entre 0 et 7.
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
-Votre choix : Choix invalide : tapez un chiffre entre 0 et 7.
+Votre choix : Choix invalide : tapez un chiffre entre 0 et 8.
 
 ===== TaskFlow =====
 1. Ajouter une tâche
@@ -29,6 +31,7 @@ Votre choix : Choix invalide : tapez un chiffre entre 0 et 7.
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : Erreur : Le titre est obligatoire et ne peut pas être vide.
 
@@ -40,6 +43,7 @@ Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élev�
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : Ajout annulé : aucune tâche n'a été créée.
 
@@ -51,6 +55,7 @@ Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élev�
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : Aucune tâche pour le moment.
 
@@ -62,5 +67,6 @@ Votre choix : Aucune tâche pour le moment.
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : Au revoir ! Fermeture de TaskFlow.

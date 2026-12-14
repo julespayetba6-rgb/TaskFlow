@@ -17,13 +17,13 @@ import org.slf4j.LoggerFactory;
 public class GestionnaireTaches {
     private static final Logger LOG = LoggerFactory.getLogger(GestionnaireTaches.class);
 
-/**
- * La « cuisine » de TaskFlow : applique les règles sur les tâches.
- * Règle d'équipe pour les erreurs :
- * - donnée invalide ou identifiant inconnu : IllegalArgumentException("message clair")
- * - fonctionnalité pas encore codée : UnsupportedOperationException("... (US-xx)")
- * Le message est affiché tel quel à l'utilisateur par la console.
- */
+    /**
+     * La « cuisine » de TaskFlow : applique les règles sur les tâches.
+     * Règle d'équipe pour les erreurs :
+     * - donnée invalide ou identifiant inconnu : IllegalArgumentException("message clair")
+     * - fonctionnalité pas encore codée : UnsupportedOperationException("... (US-xx)")
+     * Le message est affiché tel quel à l'utilisateur par la console.
+     */
 
     private final DepotTaches depot;
     private final List<Tache> taches = new ArrayList<>();
@@ -53,6 +53,28 @@ public class GestionnaireTaches {
     /** Toutes les tâches, en lecture seule (US-04). */
     public List<Tache> getTaches() {
         return Collections.unmodifiableList(taches);
+    }
+
+    /**
+     * Calcule le résumé des tâches : nombre par statut et nombre en retard.
+     * La date du jour est passée en argument pour que le calcul soit testable
+     * (la règle « en retard » est celle de Tache.estEnRetard).
+     */
+    public ResumeTaches resumer(LocalDate aujourdHui) {
+        int aFaire = 0;
+        int terminees = 0;
+        int enRetard = 0;
+        for (Tache tache : taches) {
+            if (tache.getStatut() == Statut.TERMINEE) {
+                terminees++;
+            } else {
+                aFaire++;
+            }
+            if (tache.estEnRetard(aujourdHui)) {
+                enRetard++;
+            }
+        }
+        return new ResumeTaches(aFaire, terminees, enRetard);
     }
 
     // ----- Actions sur les tâches -----
@@ -86,11 +108,20 @@ public class GestionnaireTaches {
         }
         tache.setStatut(Statut.TERMINEE);
     }
-        
-    
 
 
+
+
+    /**
+     * Change la priorité d'une tâche (US-06).
+     *
+     * @throws IllegalArgumentException si la priorité est absente (null) ou si l'identifiant est inconnu
+     */
     public void changerPriorite(int id, Priorite nouvellePriorite) {
+        // Correctif #77 : sans ce contrôle, la tâche restait sans priorité et l'affichage plantait
+        if (nouvellePriorite == null) {
+            throw new IllegalArgumentException("La priorité est obligatoire : choisissez Basse, Normale ou Élevée.");
+        }
 
         Tache tache = trouverTache(id);
         tache.setPriorite(nouvellePriorite);
@@ -105,10 +136,10 @@ public class GestionnaireTaches {
         // Recherche de la tâche par son identifiant
         Tache tache = trouverTache(id);
 
-         // Définit la nouvelle échéance
+        // Définit la nouvelle échéance
         tache.setEcheance(echeance);
     }
-    
+
 
     /** Recherche une tâche par son identifiant ; lève une exception si elle n'existe pas. */
     private Tache trouverTache(int id) {
@@ -131,4 +162,3 @@ public class GestionnaireTaches {
 
 
 }
-

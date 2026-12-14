@@ -7,6 +7,7 @@
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : Aucune tâche pour le moment.
 
@@ -18,5 +19,6 @@ Votre choix : Aucune tâche pour le moment.
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
 7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : Au revoir ! Fermeture de TaskFlow.
