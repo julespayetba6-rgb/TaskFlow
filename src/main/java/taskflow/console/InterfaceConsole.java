@@ -188,23 +188,13 @@ public class InterfaceConsole {
 
             int id = lireIdentifiantEcheance();
 
-            if (action == ACTION_DEFINIR || action == ACTION_MODIFIER) {
-                // Demande d'échéance uniquement pour définir ou modifier
-                System.out.print("Échéance (AAAA-MM-JJ) : ");
-                LocalDate echeance = LocalDate.parse(lecteur.lireLigne().trim());
-
-                // Appel approprié dans le Gestionnaire
-                if (action == ACTION_DEFINIR) {
-                    gestionnaire.definirEcheance(id, echeance);
-                    System.out.println("Échéance enregistrée.");
-                } else if (action == ACTION_MODIFIER) {
-                    gestionnaire.definirEcheance(id, echeance);
-                    System.out.println("Échéance modifiée.");
-                }
-            } else if (action == ACTION_RETIRER) {
+            if (action == ACTION_DEFINIR) {
+                enregistrerEcheance(id, "Échéance enregistrée.");
+            } else if (action == ACTION_MODIFIER) {
+                enregistrerEcheance(id, "Échéance modifiée.");
+            } else {
                 retirerEcheance(id);
             }
-
         } catch (NumberFormatException e) {
             System.out.println("Erreur : l'identifiant et l'action doivent être des nombres entiers.");
         } catch (DateTimeParseException e) {
@@ -245,6 +235,18 @@ public class InterfaceConsole {
     private void retirerEcheance(int id) {
         gestionnaire.retirerEcheance(id);
         System.out.println("L'échéance de la tâche avec l'identifiant " + id + " a été retirée. Échéance actuelle : aucune.");
+    }
+
+    /**
+     * Actions 1 et 2 du sous-menu : lit la date puis l'enregistre pour la tâche.
+     * Définir et modifier font la même chose, seul le message de confirmation change.
+     * @throws DateTimeParseException si la date n'est pas au format AAAA-MM-JJ
+     */
+    private void enregistrerEcheance(int id, String confirmation) {
+        System.out.print("Échéance (AAAA-MM-JJ) : ");
+        LocalDate echeance = LocalDate.parse(lecteur.lireLigne().trim());
+        gestionnaire.definirEcheance(id, echeance);
+        System.out.println(confirmation);
     }
 
     private void sauvegarder() {
