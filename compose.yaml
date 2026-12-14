@@ -1,0 +1,23 @@
+# TaskFlow avec Docker Compose (mini-projet 3, volet C).
+# TaskFlow est interactif : on le lance avec   docker compose run --rm taskflow
+# Ménage complet (conteneurs + volume des données) :   docker compose down -v
+services:
+  taskflow:
+    build: .                      # construit l'image à partir du Dockerfile
+    image: taskflow:1.2.0
+    env_file: .env                # secret et réglages : créer .env à partir de .env.example
+    environment:
+      # Environnement choisi : valeur de .env, sinon dev.
+      # Pour un lancement ponctuel :  APP_ENV=prod docker compose run --rm taskflow
+      APP_ENV: ${APP_ENV:-dev}
+      # Chemins DANS le conteneur, reliés au volume et au montage ci-dessous
+      TASKFLOW_DONNEES: /donnees/taches.txt
+      TASKFLOW_EXPORTS: /exports
+    volumes:
+      - taskflow-donnees:/donnees   # volume nommé : les tâches survivent à la suppression du conteneur
+      - ./exports:/exports          # montage : les classeurs exportés apparaissent dans exports/ du dépôt
+    stdin_open: true                # garde le clavier ouvert (docker run -i)
+    tty: true                       # terminal interactif (docker run -t)
+
+volumes:
+  taskflow-donnees:
