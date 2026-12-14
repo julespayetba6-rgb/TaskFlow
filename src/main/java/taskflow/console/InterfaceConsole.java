@@ -202,9 +202,7 @@ public class InterfaceConsole {
                     System.out.println("Échéance modifiée.");
                 }
             } else if (action == ACTION_RETIRER) {
-                // Retirer l'échéance
-                gestionnaire.retirerEcheance(id);
-                System.out.println("L'échéance de la tâche avec l'identifiant " + id + " a été retirée. Échéance actuelle : aucune.");
+                retirerEcheance(id);
             }
 
         } catch (NumberFormatException e) {
@@ -241,6 +239,12 @@ public class InterfaceConsole {
     private int lireIdentifiantEcheance() {
         System.out.print("Identifiant de la tâche : ");
         return Integer.parseInt(lecteur.lireLigne().trim());
+    }
+
+    /** Action 3 du sous-menu : retire l'échéance de la tâche. */
+    private void retirerEcheance(int id) {
+        gestionnaire.retirerEcheance(id);
+        System.out.println("L'échéance de la tâche avec l'identifiant " + id + " a été retirée. Échéance actuelle : aucune.");
     }
 
     private void sauvegarder() {
