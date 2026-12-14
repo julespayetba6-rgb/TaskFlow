@@ -177,8 +177,7 @@ public class InterfaceConsole {
         afficherSousMenuEcheance();
 
         try {
-            System.out.print("Votre choix : ");
-            int action = Integer.parseInt(lecteur.lireLigne().trim());
+            int action = lireActionEcheance();
 
             // Vérification de l'action choisie
             if (action < ACTION_DEFINIR || action > ACTION_RETIRER) {
@@ -187,8 +186,7 @@ public class InterfaceConsole {
                 return;
             }
 
-            System.out.print("Identifiant de la tâche : ");
-            int id = Integer.parseInt(lecteur.lireLigne().trim());
+            int id = lireIdentifiantEcheance();
 
             if (action == ACTION_DEFINIR || action == ACTION_MODIFIER) {
                 // Demande d'échéance uniquement pour définir ou modifier
@@ -225,6 +223,24 @@ public class InterfaceConsole {
         System.out.println(ACTION_DEFINIR + ". Définir une échéance pour une nouvelle tâche.");
         System.out.println(ACTION_MODIFIER + ". Modifier l'échéance d'une tâche existante.");
         System.out.println(ACTION_RETIRER + ". Retirer l'échéance d'une tâche existante.");
+    }
+
+    /**
+     * Lit le numéro de l'action choisie dans le sous-menu.
+     * @throws NumberFormatException si la saisie n'est pas un nombre entier
+     */
+    private int lireActionEcheance() {
+        System.out.print("Votre choix : ");
+        return Integer.parseInt(lecteur.lireLigne().trim());
+    }
+
+    /**
+     * Lit l'identifiant de la tâche dont on gère l'échéance.
+     * @throws NumberFormatException si la saisie n'est pas un nombre entier
+     */
+    private int lireIdentifiantEcheance() {
+        System.out.print("Identifiant de la tâche : ");
+        return Integer.parseInt(lecteur.lireLigne().trim());
     }
 
     private void sauvegarder() {
