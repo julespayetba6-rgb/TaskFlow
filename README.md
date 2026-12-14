@@ -52,7 +52,9 @@ src/taskflow/
 | 4 | Modifier la priorité d'une tâche | US-06 |
 | 5 | Gérer l'échéance : attribuer, modifier ou retirer | US-07, US-08, US-09 |
 | 6 | Sauvegarder, avec un message clair si l'écriture échoue | US-10, US-11 |
+| 8 | Envoyer le résumé des tâches au service de rapports (envoi simulé) — voir [Résumé des tâches](#résumé-des-tâches) | #81 |
 | 0 | Quitter avec un message d'au revoir ; un choix invalide affiche un message | US-03 |
+- Exporter la liste des tâches dans un classeur Excel (`.xlsx`) — voir [Export Excel](#export-excel)
 
 Au démarrage, les tâches sont rechargées depuis le fichier (US-13). Si le fichier est absent, la liste est vide (US-14). Les nouveaux identifiants suivent le plus grand identifiant chargé (US-12). Si le fichier est mal formé, le programme indique la ligne et le problème, puis s'arrête sans modifier le fichier (US-15).
 
@@ -93,6 +95,24 @@ Au revoir ! Fermeture de TaskFlow.
 - L'échéance est vide quand la tâche n'en a pas. Le titre est en dernier, il peut donc contenir des `;`.
 - Exemple : `2;BASSE;;A_FAIRE;Mettre à jour le guide utilisateur`
 - La sauvegarde écrit d'abord dans un fichier temporaire, puis le renomme, pour ne pas perdre l'ancienne sauvegarde en cas d'échec.
+## Export Excel
+
+L'option **7. Exporter vers Excel** du menu enregistre la liste des tâches dans un classeur Excel (`.xlsx`), lisible dans Excel ou LibreOffice.
+
+- **Nom du fichier** : TaskFlow le demande. En appuyant sur **Entrée**, le nom par défaut est `taches.xlsx`. Si l'extension `.xlsx` est oubliée, elle est ajoutée automatiquement (`rapport` → `rapport.xlsx`).
+- **Emplacement** : le nom est relatif au **dossier depuis lequel TaskFlow est lancé** (par exemple la racine du projet). On peut aussi donner un chemin, comme `exports/rapport.xlsx` ou `C:\Rapports\taches.xlsx`.
+- **Fichier existant** : il est remplacé.
+- **Contenu** : une feuille « Tâches » avec une ligne d'en-tête en gras (Identifiant, Titre, Priorité, Échéance, Statut), puis une ligne par tâche. Une tâche sans échéance a une cellule Échéance vide. La priorité et le statut utilisent les mêmes libellés qu'à l'écran (« Élevée », « À faire »…).
+## Résumé des tâches
+
+L'option **8. Envoyer le résumé au service de rapports** affiche :
+
+- le nombre de tâches **à faire** et **terminées** ;
+- le nombre de tâches **en retard** (échéance passée et tâche non terminée) ;
+- l'adresse du service de rapports (`rapports.url`, différente selon l'environnement) ;
+- la clé d'accès **masquée** : les 4 premiers caractères suivis de `****` (la clé complète n'est jamais affichée ni écrite dans le journal).
+
+L'envoi est **simulé** : aucun appel réseau n'est fait, TaskFlow indique seulement « Envoi simulé ».
 
 ## Limites et anomalies connues
 Anomalies observées pendant les vérifications et non corrigées dans cette version (détails dans [docs/verification.md](docs/verification.md)) :
@@ -106,3 +126,26 @@ Limites :
 
 - On ne peut ni supprimer une tâche ni modifier son titre (hors du périmètre demandé).
 - Les tests automatiques se limitent au chargement du fichier (`test/taskflow/persistance/TestChargement.java`) ; les tests JUnit sont prévus pour la suite du cours.
+
+
+## Version 1.1.0 (mini-projet 2)
+
+Release : https://github.com/julespayetba6-rgb/TaskFlow/releases/tag/v1.1.0
+
+### Prérequis et construction
+
+- JDK 17 ou plus récent. **Maven n'a pas besoin d'être installé** : le Maven Wrapper le télécharge.
+- Construire : `./mvnw clean package` (Windows : `mvnw.cmd clean package`)
+- Lancer : `java -jar target/taskflow-1.1.0.jar` (ou le JAR téléchargé depuis la release : `java -jar taskflow-1.1.0.jar`)
+
+### Emplacements
+
+- Données : `data/taches.txt`, **relatif au dossier depuis lequel on lance** le programme (aussi avec le JAR). Format inchangé depuis la version 1.0.0 : un fichier créé par la 1.0.0 est rechargé sans perte.
+- Journal : `logs/taskflow.log` (date, niveau, classe, message). Rien ne s'affiche dans la console.
+- Export Excel : option **7**. Nom saisi par l'utilisateur (`.xlsx` ajouté si besoin), ou `taches.xlsx` par défaut, dans le dossier courant. Colonnes : Identifiant, Titre, Priorité, Échéance, Statut ; une tâche sans échéance a une cellule vide. Liste vide : le classeur ne contient que l'en-tête. Export impossible : message d'erreur clair, journalisé, sans annonce de succès.
+
+### Limites connues (1.1.0)
+
+- R3 (découper `gererEcheance`) n'a pas été réalisé.
+- Les anomalies A1 à A4 du mini-projet 1 ne sont pas corrigées (voir `docs/verification.md`).
+- 

@@ -6,6 +6,8 @@
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élevée) [Entrée = Normale, A = annuler] : Échéance AAAA-MM-JJ [Entrée = aucune, A = annuler] : Tâche ajoutée avec l'identifiant 1.
 
@@ -16,6 +18,8 @@ Votre choix : Titre de la tâche : Priorité (B = Basse, N = Normale, E = Élev�
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : ----- Gestion des Échéances -----
 Choisissez une action :
@@ -31,6 +35,8 @@ Votre choix : Identifiant de la tâche : Échéance (AAAA-MM-JJ) : Échéance en
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : 
 ----- Vos tâches -----
@@ -43,6 +49,8 @@ Votre choix :
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : ----- Gestion des Échéances -----
 Choisissez une action :
@@ -58,6 +66,8 @@ Votre choix : Identifiant de la tâche : Échéance (AAAA-MM-JJ) : Échéance mo
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : 
 ----- Vos tâches -----
@@ -70,6 +80,8 @@ Votre choix :
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : ----- Gestion des Échéances -----
 Choisissez une action :
@@ -85,6 +97,8 @@ Votre choix : Identifiant de la tâche : Échéance (AAAA-MM-JJ) : Erreur : la d
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : ----- Gestion des Échéances -----
 Choisissez une action :
@@ -100,6 +114,8 @@ Votre choix : Identifiant de la tâche : L'échéance de la tâche avec l'identi
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : 
 ----- Vos tâches -----
@@ -112,5 +128,7 @@ Votre choix :
 4. Modifier la priorité d'une tâche
 5. Gérer l'échéance d'une tâche
 6. Sauvegarder
+7. Exporter vers Excel
+8. Envoyer le résumé au service de rapports
 0. Quitter
 Votre choix : Au revoir ! Fermeture de TaskFlow.

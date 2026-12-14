@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Java 17 (avec cache Maven)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Compiler et lancer les tests
+        run: ./mvnw -B verify
+
+      - name: Conserver le JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target/taskflow-*.jar
+          if-no-files-found: error
+
+      - name: Conserver le rapport de couverture
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-couverture
+          path: target/site/jacoco/
+          if-no-files-found: warn
+
+  # ----- Livraison continue (CD) : seulement sur main, après un build vert -----
+  publier:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/taskflow
+    steps:
+      - name: Récupérer le code (pour le Dockerfile)
+        uses: actions/checkout@v4
+
+      - name: Récupérer le JAR testé par le job build (aucune recompilation)
+        uses: actions/download-artifact@v4
+        with:
+          name: taskflow-jar
+          path: target
+
+      - name: Lire la version dans le nom du JAR
+        id: version
+        run: |
+          JAR=$(ls target/taskflow-*.jar)
+          VERSION=$(basename "$JAR" .jar | sed 's/^taskflow-//')
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version : $VERSION"
+
+      - name: Se connecter à ghcr.io
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Construire l'image (tags uniques et traçables)
+        run: |
+          docker build \
+            --label org.opencontainers.image.source=https://github.com/${{ github.repository }} \
+            --label org.opencontainers.image.revision=${{ github.sha }} \
+            -t "$IMAGE:${{ steps.version.outputs.version }}-${{ github.run_number }}" \
+            -t "$IMAGE:${{ steps.version.outputs.version }}" \
+            .
+
+      - name: Publier l'image
+        run: docker push --all-tags "$IMAGE"

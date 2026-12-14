@@ -1,9 +1,16 @@
 package taskflow.console;
+import taskflow.config.Configuration;
+import taskflow.persistance.ExportExcel;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import taskflow.modele.Priorite;
 import taskflow.console.LecteurSaisies.AnnulationSaisie;
 import taskflow.modele.Tache;
 import taskflow.service.GestionnaireTaches;
+import taskflow.service.ResumeTaches;
 import java.io.IOException;
 
 import taskflow.modele.Statut;
@@ -17,6 +24,7 @@ import java.time.format.DateTimeParseException;
  * Seule cette classe utilise System.out et le clavier.
  */
 public class InterfaceConsole {
+    private static final Logger LOG = LoggerFactory.getLogger(InterfaceConsole.class);
 
     // Sous-menu « Gérer l'échéance »
     private static final int ACTION_DEFINIR = 1;
@@ -24,10 +32,12 @@ public class InterfaceConsole {
     private static final int ACTION_RETIRER = 3;
 
     private final GestionnaireTaches gestionnaire;
+    private final Configuration configuration;
     private final LecteurSaisies lecteur = new LecteurSaisies();
 
-    public InterfaceConsole(GestionnaireTaches gestionnaire) {
+    public InterfaceConsole(GestionnaireTaches gestionnaire, Configuration configuration) {
         this.gestionnaire = gestionnaire;
+        this.configuration = configuration;
     }
 
     /**
@@ -41,7 +51,10 @@ public class InterfaceConsole {
             try {
                 OptionMenu option = OptionMenu.depuisCode(choix);
                 if (option == null) {
-                    System.out.println("Choix invalide : tapez un chiffre entre 0 et 6.");
+                    LOG.warn("Choix de menu invalide : {}", choix);
+                    // Codes de 0 à N : N = nombre d'options - 1 (plus de chiffre écrit en dur)
+                    System.out.println("Choix invalide : tapez un chiffre entre 0 et "
+                            + (OptionMenu.values().length - 1) + ".");
                 } else {
                     switch (option) {
                         case AJOUTER -> ajouterTache();
@@ -50,6 +63,8 @@ public class InterfaceConsole {
                         case MODIFIER_PRIORITE -> modifierPriorite();
                         case GERER_ECHEANCE -> gererEcheance();
                         case SAUVEGARDER -> sauvegarder();
+                        case EXPORTER -> exporterExcel();
+                        case RESUME -> envoyerResume();
                         case QUITTER -> continuer = false;
                     }
                 }
@@ -102,7 +117,7 @@ public class InterfaceConsole {
             System.out.printf("%s #%d %s | priorité : %s | échéance : %s%n",
                     statut, tache.getId(), tache.getTitre(), tache.getPriorite().getLibelle(), echeance);
 
-    }
+        }
     }
 
     private void marquerTerminee() {
@@ -254,13 +269,56 @@ public class InterfaceConsole {
             gestionnaire.sauvegarder();
             // Affiché seulement si la sauvegarde n'a pas échoué.
             int nombre = gestionnaire.getTaches().size();
+            LOG.info("Sauvegarde réussie : {} tâche(s)", nombre);
             System.out.println("Sauvegarde réussie : " + nombre
                     + (nombre > 1 ? " tâches enregistrées." : " tâche enregistrée."));
         } catch (IOException e) {
+            LOG.error("Échec de la sauvegarde", e);
             System.out.println("Erreur : impossible d'écrire dans le fichier de données.");
             System.out.println("Les modifications n'ont pas été sauvegardées.");
         }
     }
 
+    private void exporterExcel() {
+        System.out.print("Nom du fichier Excel [Entrée = " + ExportExcel.FICHIER_PAR_DEFAUT + "] : ");
+        String saisie = lecteur.lireLigne().trim();
+        String nomFichier = saisie.isEmpty()
+                ? ExportExcel.FICHIER_PAR_DEFAUT
+                : ExportExcel.avecExtension(saisie);
+        // Le dossier des exports vient de la configuration (taskflow.exports / TASKFLOW_EXPORTS)
+        Path cible = configuration.getExports().resolve(nomFichier);
+
+        try {
+            Files.createDirectories(configuration.getExports());
+            // Créé ici, et pas en attribut : POI n'est chargé que si l'utilisateur exporte.
+            int nombre = new ExportExcel().exporter(gestionnaire.getTaches(), cible);
+            LOG.info("Export Excel réussi : {} tâche(s) dans {}", nombre, cible);
+            System.out.println("Export réussi : " + nombre
+                    + (nombre > 1 ? " tâches exportées" : " tâche exportée")
+                    + " dans " + cible + ".");
+        } catch (IOException e) {
+            LOG.error("Échec de l'export Excel vers {}", cible, e);
+            System.out.println("Erreur : impossible d'exporter vers " + cible + ".");
+        }
+    }
+
+    /**
+     * Résumé des tâches envoyé au service de rapports (envoi simulé : aucun appel réseau).
+     * On affiche l'adresse du service et la clé MASQUÉE, jamais la clé complète.
+     */
+    private void envoyerResume() {
+        ResumeTaches resume = gestionnaire.resumer(LocalDate.now());
+
+        System.out.println();
+        System.out.println("----- Résumé des tâches -----");
+        System.out.println(Statut.A_FAIRE.getLibelle() + " : " + resume.aFaire());
+        System.out.println(Statut.TERMINEE.getLibelle() + " : " + resume.terminees());
+        System.out.println("En retard : " + resume.enRetard());
+        System.out.println("Service de rapports : " + configuration.getRapportsUrl());
+        System.out.println("Clé d'accès : " + configuration.getRapportsCleMasquee());
+        System.out.println("Envoi simulé : aucune donnée n'a été transmise.");
+        LOG.info("Résumé envoyé (simulation) vers {} : {} à faire, {} terminée(s), {} en retard",
+                configuration.getRapportsUrl(), resume.aFaire(), resume.terminees(), resume.enRetard());
+    }
 
 }

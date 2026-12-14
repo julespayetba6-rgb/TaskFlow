@@ -103,3 +103,36 @@ Liens utiles : [toutes les pull requests](https://github.com/julespayetba6-rgb/T
 | Elhadj Mamadou Malick Barry | [US-07](https://github.com/julespayetba6-rgb/TaskFlow/issues/7), [US-08](https://github.com/julespayetba6-rgb/TaskFlow/issues/8), [US-09](https://github.com/julespayetba6-rgb/TaskFlow/issues/9) | [#23](https://github.com/julespayetba6-rgb/TaskFlow/pull/23), [#36](https://github.com/julespayetba6-rgb/TaskFlow/pull/36), [#37](https://github.com/julespayetba6-rgb/TaskFlow/pull/37) | [Revues](https://github.com/julespayetba6-rgb/TaskFlow/pulls?q=is%3Apr+reviewed-by%3Aelhadjmamadoumalickbarry-tech) |
 | Alpha Ibrahima Sow | [US-10](https://github.com/julespayetba6-rgb/TaskFlow/issues/10), [US-11](https://github.com/julespayetba6-rgb/TaskFlow/issues/11), [US-12](https://github.com/julespayetba6-rgb/TaskFlow/issues/12) | [#19](https://github.com/julespayetba6-rgb/TaskFlow/pull/19), [#31](https://github.com/julespayetba6-rgb/TaskFlow/pull/31), [#34](https://github.com/julespayetba6-rgb/TaskFlow/pull/34) | [Revues](https://github.com/julespayetba6-rgb/TaskFlow/pulls?q=is%3Apr+reviewed-by%3Asowalphaibrahima100-cpu) |
 | Astrid Ivan Kamto | [US-13](https://github.com/julespayetba6-rgb/TaskFlow/issues/13), [US-14](https://github.com/julespayetba6-rgb/TaskFlow/issues/14), [US-15](https://github.com/julespayetba6-rgb/TaskFlow/issues/15) | [#28](https://github.com/julespayetba6-rgb/TaskFlow/pull/28), [#27](https://github.com/julespayetba6-rgb/TaskFlow/pull/27), [#29](https://github.com/julespayetba6-rgb/TaskFlow/pull/29) | [Revues](https://github.com/julespayetba6-rgb/TaskFlow/pulls?q=is%3Apr+reviewed-by%3Aastridkamto-cyber) |
+
+
+## Mini-projet 2 (version 1.1.0)
+
+### Backlog du mini-projet 2
+
+- Tâches techniques : T-02 filet de sécurité ([#40](https://github.com/julespayetba6-rgb/TaskFlow/issues/40)), T-03 Maven ([#60](https://github.com/julespayetba6-rgb/TaskFlow/issues/60)), T-04 journal ([#61](https://github.com/julespayetba6-rgb/TaskFlow/issues/61)), T-05 JAR et release ([#64](https://github.com/julespayetba6-rgb/TaskFlow/issues/64)).
+- Refactorings R1 à R8 ([#42](https://github.com/julespayetba6-rgb/TaskFlow/issues/42) à [#49](https://github.com/julespayetba6-rgb/TaskFlow/issues/49)) : diagnostic et avant/après dans [refactoring.md](refactoring.md). R3 n'a pas été réalisé.
+- Nouveaux récits : US-16 export Excel ([#62](https://github.com/julespayetba6-rgb/TaskFlow/issues/62)), US-17 liste vide et échec d'export ([#63](https://github.com/julespayetba6-rgb/TaskFlow/issues/63)).
+- Anomalie corrigée : encodage du filet sous Java 17 ([#56](https://github.com/julespayetba6-rgb/TaskFlow/issues/56), PR [#57](https://github.com/julespayetba6-rgb/TaskFlow/pull/57)).
+
+### Ordre de réalisation et ajustements
+
+1. Étiquette `v1.0.0`, puis filet de sécurité (9 scénarios rejouables) avant toute modification.
+2. Refactorings, une PR par odeur, `rejouer.sh` → 9/9 après chaque petit pas.
+3. Passage à Maven seulement après les refactorings, parce qu'il déplace tous les fichiers (`git mv`).
+4. Journal, export Excel, puis JAR exécutable.
+
+Ajustements : les PR ouvertes longtemps ont dû être mises à jour avec `main` après chaque fusion (R4 après R2, R6 et Maven ; US-16 après le journal) ; on a demandé d'attendre avant de pousser pour fusionner dans l'ordre et limiter les conflits.
+
+### Contribution de chaque membre (mini-projet 2)
+
+Les PR de chaque membre : [Souleymane](https://github.com/julespayetba6-rgb/TaskFlow/pulls?q=is%3Apr+author%3Ajulespayetba6-rgb) · [Moussa](https://github.com/julespayetba6-rgb/TaskFlow/pulls?q=is%3Apr+author%3AMoCa55) · [Elhadj](https://github.com/julespayetba6-rgb/TaskFlow/pulls?q=is%3Apr+author%3Aelhadjmamadoumalickbarry-tech) · [Alpha](https://github.com/julespayetba6-rgb/TaskFlow/pulls?q=is%3Apr+author%3Asowalphaibrahima100-cpu) · [Astrid](https://github.com/julespayetba6-rgb/TaskFlow/pulls?q=is%3Apr+author%3Aastridkamto-cyber)
+
+| Membre | Refactoring | Volets B, C, D | Autre |
+|---|---|---|---|
+| Souleymane Ba | R7 ([#65](https://github.com/julespayetba6-rgb/TaskFlow/pull/65)), R8 ([#54](https://github.com/julespayetba6-rgb/TaskFlow/pull/54)) | Maven ([#66](https://github.com/julespayetba6-rgb/TaskFlow/pull/66)), journal T-04 | Diagnostic, filet de sécurité, coordination, revues, documentation |
+| Elhadj Mamadou Malick Barry | R1 ([#50](https://github.com/julespayetba6-rgb/TaskFlow/pull/50)), R2 ([#59](https://github.com/julespayetba6-rgb/TaskFlow/pull/59)) | JAR exécutable T-05 (maven-shade-plugin) | Diagnostic (R1, R2) |
+| Astrid Ivan Kamto | R4 ([#58](https://github.com/julespayetba6-rgb/TaskFlow/pull/58)) | | Diagnostic (R4) |
+| Moussa Camara | R5 ([#51](https://github.com/julespayetba6-rgb/TaskFlow/pull/51)) | | Diagnostic (R5) |
+| Alpha Ibrahima Sow | R6 ([#55](https://github.com/julespayetba6-rgb/TaskFlow/pull/55)) | Export Excel US-16 ([#67](https://github.com/julespayetba6-rgb/TaskFlow/pull/67)) | Correction du filet ([#57](https://github.com/julespayetba6-rgb/TaskFlow/pull/57)), début de build.md |
+
+US-17 (liste vide et échec d'export) n'a pas été fusionnée à temps. Ses critères sont toutefois couverts par le code de US-16 (classeur avec en-tête seul pour une liste vide, message d'erreur journalisé en cas d'échec), comme le montrent les scénarios 6 et 7 de `verification.md`.
